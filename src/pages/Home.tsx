@@ -19,9 +19,9 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero, split: the words left, Rakha right. */}
-      <section className="hero screen max-lg:!h-[100svh] max-lg:!min-h-0" style={{ ['--h' as string]: 1 }} data-enter>
-        <div className="wrap h-full">
-          <div className="hero-text flex h-full flex-col gap-8 lg:grid lg:grid-cols-12 lg:gap-6">
+      <section className="hero screen max-lg:!flex max-lg:!h-auto max-lg:!min-h-[100svh] max-lg:flex-col" style={{ ['--h' as string]: 1 }} data-enter>
+        <div className="wrap h-full max-lg:flex max-lg:flex-1 max-lg:flex-col">
+          <div className="hero-text flex h-full flex-col max-lg:flex-1 gap-8 lg:grid lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col lg:col-span-5 lg:h-full">
             <MarginWord word="デザイナー" />
             <p className="text-sm text-muted">Informatics, International Class · Telkom University, Bandung</p>
@@ -44,7 +44,7 @@ export default function Home() {
           </div>
           <Gutter items={[Koi]} word="こんにちは" />
 
-          <div className="relative min-h-[150px] flex-1 lg:col-span-6 lg:col-start-7 lg:h-full">
+          <div className="relative min-h-[320px] flex-1 lg:col-span-6 lg:col-start-7 lg:h-full">
             {/* The cut-out stands on a pen scribble, a red sun behind him, his favourite things drawn round. */}
             <Scribble className="absolute inset-x-[6%] top-0 bottom-0 h-full w-[88%] text-sky" />
             <span aria-hidden="true" className="absolute top-[10%] right-[16%] aspect-square w-[28%] rounded-full bg-shu/90" />
@@ -120,7 +120,7 @@ export default function Home() {
               ref={develop as React.RefObject<HTMLElement>}
               data-moment="picture-develops"
               data-moment-opts='{"look":"film","focus":[0.5,0.45]}'
-              className="frame relative m-0 w-full max-lg:h-auto lg:h-full"
+              className="frame relative m-0 w-full max-lg:h-auto lg:h-[max(calc(100svh-var(--pad-t)-var(--pad-b)),560px)] lg:w-auto lg:max-w-full"
               style={{ aspectRatio: String(ratioOf(profile.secondaryAvatar)) }}
             >
               <img src={profile.secondaryAvatar} alt="Rakha with a lecturer and a classmate at Hanyang University, Seoul" loading="lazy" />

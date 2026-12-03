@@ -37,7 +37,7 @@ export default function Projects() {
                   role="tab"
                   aria-selected={filter === f}
                   onClick={() => setFilter(f)}
-                  className={`h-10 whitespace-nowrap rounded-full px-3.5 text-[15px] transition-colors sm:px-5 ${
+                  className={`h-10 whitespace-nowrap rounded-full px-2.5 text-[14px] min-[360px]:px-3.5 min-[360px]:text-[15px] transition-colors sm:px-5 ${
                     filter === f ? 'bg-navy text-bg' : 'text-ink hover:bg-sky'
                   }`}
                 >

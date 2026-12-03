@@ -86,7 +86,13 @@
     .screen:not(.hero) { display: flex; flex-direction: column; justify-content: center; }
   }
   @media (min-width: 1024px) {
-    .screen { height: calc(var(--h, 1) * 100svh); min-height: 0; overflow: clip; }
+    /* One screen per section at least; a grid so the .wrap fills that height, yet the section
+       grows with its content on a short or narrow laptop window instead of cropping it. */
+    .screen {
+      display: grid;
+      min-height: max(calc(var(--h, 1) * 100svh), calc(var(--h, 1) * 760px));
+      overflow-x: clip;
+    }
   }
 
   .t-h1 {
