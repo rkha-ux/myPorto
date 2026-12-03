@@ -604,3 +604,25 @@ export const portfolioData: PortfolioData = {
     { title: 'Python Developer', issuer: 'Sololearn' },
   ],
 };
+
+/** Graphic design: event posters, shown on /projects between the UI/UX case studies. */
+export const graphicDesign = {
+  title: 'Event posters for BPM HIMA IF',
+  client: 'BPM IF, Telkom University · Media and Communication Division',
+  year: '2025',
+  tagline:
+    'Instagram posters for the Informatics student council’s events: a photo in the background, the event name set large, and the date, time and room in one block a student can read at a glance.',
+  role: 'Graphic Designer',
+  tools: ['Figma', 'Canva'],
+  scope: ['Event posters', 'Social media layout', 'Brand consistency'],
+  pieces: [
+    {
+      src: '/images/graphics/bpm-state-to-prodi.jpg',
+      alt: 'Poster for State to Prodi S1 Informatika, Tuesday 20 January 2026, 09.00–11.00, TULT 0701',
+    },
+    {
+      src: '/images/graphics/bpm-ngopser-panitia.jpg',
+      alt: 'Poster for Ngopser Panitia Kepanitiaan IF, Friday 12 December 2025, 19.00, Gedung E room 302',
+    },
+  ],
+};

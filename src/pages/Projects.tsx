@@ -1,19 +1,23 @@
-import { useState } from 'react';
-import { PROJECT_CATEGORIES, portfolioData, type ProjectCategory } from '../data/portfolioData';
+import { Fragment, useState } from 'react';
+import { PROJECT_CATEGORIES, graphicDesign, portfolioData, type ProjectCategory } from '../data/portfolioData';
 import ProjectModal from '../components/ProjectModal';
 import { Blob, Dango, Daruma, Fan, Gutter, Koi, Kumo, MarginWord, Neko, Onigiri, Ramen, Sakura, Shelf, Spark, Sushi, Tea } from '../components/Doodle';
 import { useProjectModal } from '../hooks/useProjectModal';
 import Shot from '../components/Img';
 
-type Filter = 'All' | ProjectCategory;
-const FILTERS: Filter[] = ['All', ...PROJECT_CATEGORIES];
+type Filter = 'All' | ProjectCategory | 'Graphic Design';
+const FILTERS: Filter[] = ['All', ...PROJECT_CATEGORIES, 'Graphic Design'];
 const { projects } = portfolioData;
-const count = (f: Filter) => (f === 'All' ? projects.length : projects.filter((p) => p.category === f).length);
+const count = (f: Filter) =>
+  f === 'All' ? projects.length + 1 : f === 'Graphic Design' ? 1 : projects.filter((p) => p.category === f).length;
 
 export default function Projects() {
   const [filter, setFilter] = useState<Filter>('All');
   const { active, open, close } = useProjectModal();
   const visible = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
+  /** The posters sit after the second case study on All, or alone on their own tab. */
+  const showGraphics = filter === 'All' || filter === 'Graphic Design';
+  const graphicsAfter = filter === 'All' ? Math.min(1, visible.length - 1) : -1;
 
   return (
     <>
@@ -27,8 +31,8 @@ export default function Projects() {
               <span className="u-squiggle">web and mobile</span>
             </h1>
             <p className="lead mt-6 max-w-[40ch]">
-              A journal platform, a multi-bank wallet and a study-abroad tool. Each one opens with its context, the
-              problem, the screens and what shipped.
+              A journal platform, a multi-bank wallet and a study-abroad tool, plus event posters for the student
+              council. Each case study opens with its context, the problem, the screens and what shipped.
             </p>
             <div role="tablist" aria-label="Filter by platform" className="mt-8 inline-flex max-w-full gap-1 rounded-full bg-sky/45 p-1">
               {FILTERS.map((f) => (
@@ -77,8 +81,10 @@ export default function Projects() {
         </div>
       </section>
 
+      {filter === 'Graphic Design' && <GraphicsSection />}
       {visible.map((p, i) => (
-        <section key={p.slug} id={p.slug} className="screen" style={{ ['--h' as string]: 1 }}>
+        <Fragment key={p.slug}>
+        <section id={p.slug} className="screen" style={{ ['--h' as string]: 1 }}>
           <div className="wrap grid h-full grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
             <div className="flex flex-col lg:col-span-5 lg:row-start-1 lg:h-full">
               <MarginWord word={['研究', 'お金', '留学'][projects.indexOf(p) % 3]} />
@@ -121,9 +127,63 @@ export default function Projects() {
             </div>
           </div>
         </section>
+        {showGraphics && i === graphicsAfter && <GraphicsSection />}
+        </Fragment>
       ))}
 
       <ProjectModal project={active} onClose={close} />
     </>
+  );
+}
+
+/** Graphic design: two event posters in their own 4:5 frames, beside the same facts a case study has. */
+function GraphicsSection() {
+  const g = graphicDesign;
+  return (
+    <section id="graphic-design" className="screen" style={{ ['--h' as string]: 1 }}>
+      <div className="wrap grid h-full grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
+        <div className="flex flex-col lg:col-span-5 lg:row-start-1 lg:h-full">
+          <MarginWord word="デザイン" />
+          <p className="meta">Graphic design · Posters · {g.year}</p>
+          <h2 className="t-h2 mt-3">{g.title}</h2>
+          <p className="mt-3 text-lg text-ink">{g.client}</p>
+          <p className="mt-6 max-w-[46ch] text-ink">{g.tagline}</p>
+          <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6">
+            <div>
+              <dt className="meta">Role</dt>
+              <dd className="text-ink">{g.role}</dd>
+            </div>
+            <div>
+              <dt className="meta">Tools</dt>
+              <dd className="text-ink">{g.tools.join(', ')}</dd>
+            </div>
+            <div className="col-span-2">
+              <dt className="meta">Scope</dt>
+              <dd className="text-ink">{g.scope.join(', ')}</dd>
+            </div>
+          </dl>
+          <Shelf items={[[Onigiri, 'おにぎり'], [Fan, '扇子'], [Tea, 'お茶']]} />
+        </div>
+        <Gutter items={[Spark, Sakura]} word="ポスター" />
+
+        <div className="relative grid grid-cols-2 items-start gap-4 lg:col-span-6 lg:col-start-7 lg:block lg:h-full">
+          <Blob variant={1} className="absolute inset-[14%_6%_10%_10%] hidden h-[76%] w-[84%] text-sky/70 lg:block" />
+          {g.pieces.map((p, i) => (
+            <a
+              key={p.src}
+              href={p.src}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open the full poster: ${p.alt}`}
+              className={`frame zoom block aspect-[4/5] max-lg:!rounded-xl lg:absolute lg:w-[min(56%,calc((100svh-var(--pad-t)-var(--pad-b))*0.56))] lg:!rounded-2xl lg:border-4 lg:border-card lg:shadow-[0_1px_0_var(--color-line)] lg:hover:z-10 ${
+                i === 0 ? 'lg:top-0 lg:left-0' : 'lg:right-0 lg:bottom-0'
+              }`}
+            >
+              <Shot src={p.src} alt={p.alt} loading="lazy" sizes="(min-width: 1024px) 30vw, 45vw" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
