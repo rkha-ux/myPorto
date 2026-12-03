@@ -1,23 +1,25 @@
-import { Fragment, useState } from 'react';
-import { PROJECT_CATEGORIES, graphicDesign, portfolioData, type ProjectCategory } from '../data/portfolioData';
+import { useState } from 'react';
+import { graphicDesign, personalProjects, portfolioData, type Project } from '../data/portfolioData';
 import ProjectModal from '../components/ProjectModal';
 import { Blob, Dango, Daruma, Fan, Gutter, Koi, Kumo, MarginWord, Neko, Onigiri, Ramen, Sakura, Shelf, Spark, Sushi, Tea } from '../components/Doodle';
 import { useProjectModal } from '../hooks/useProjectModal';
 import Shot from '../components/Img';
 
-type Filter = 'All' | ProjectCategory | 'Graphic Design';
-const FILTERS: Filter[] = ['All', ...PROJECT_CATEGORIES, 'Graphic Design'];
+/** UI/UX case studies first, then personal builds, then the posters, each group in its own run of screens. */
+const FILTERS = ['All', 'UI/UX', 'Personal', 'Graphics'] as const;
+type Filter = (typeof FILTERS)[number];
 const { projects } = portfolioData;
-const count = (f: Filter) =>
-  f === 'All' ? projects.length + 1 : f === 'Graphic Design' ? 1 : projects.filter((p) => p.category === f).length;
+const COUNT: Record<Filter, number> = {
+  All: projects.length + personalProjects.length + 1,
+  'UI/UX': projects.length,
+  Personal: personalProjects.length,
+  Graphics: 1,
+};
 
 export default function Projects() {
   const [filter, setFilter] = useState<Filter>('All');
   const { active, open, close } = useProjectModal();
-  const visible = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
-  /** The posters sit after the second case study on All, or alone on their own tab. */
-  const showGraphics = filter === 'All' || filter === 'Graphic Design';
-  const graphicsAfter = filter === 'All' ? Math.min(1, visible.length - 1) : -1;
+  const show = (f: Filter) => filter === 'All' || filter === f;
 
   return (
     <>
@@ -27,14 +29,14 @@ export default function Projects() {
           <div className="flex flex-col lg:col-span-5 lg:row-start-1 lg:h-full">
             <MarginWord word="プロジェクト" />
             <h1 className="t-h1">
-              UI/UX case studies for{' '}
-              <span className="u-squiggle">web and mobile</span>
+              UI/UX case studies, plus{' '}
+              <span className="u-squiggle">things I build</span>
             </h1>
             <p className="lead mt-6 max-w-[40ch]">
-              A journal platform, a multi-bank wallet and a study-abroad tool, plus event posters for the student
-              council. Each case study opens with its context, the problem, the screens and what shipped.
+              A journal platform, a multi-bank wallet and a study-abroad tool come first. After them: Kuro Sensei, a
+              voice tutor I built to practise my Japanese, and event posters for the student council.
             </p>
-            <div role="tablist" aria-label="Filter by platform" className="mt-8 inline-flex max-w-full gap-1 rounded-full bg-sky/45 p-1">
+            <div role="tablist" aria-label="Filter projects" className="mt-8 inline-flex max-w-full gap-1 self-start rounded-full bg-sky/45 p-1">
               {FILTERS.map((f) => (
                 <button
                   key={f}
@@ -45,7 +47,7 @@ export default function Projects() {
                     filter === f ? 'bg-navy text-bg' : 'text-ink hover:bg-sky'
                   }`}
                 >
-                  {f} <span className="tabular-nums opacity-70">{count(f)}</span>
+                  {f} <span className="tabular-nums opacity-70">{COUNT[f]}</span>
                 </button>
               ))}
             </div>
@@ -81,58 +83,103 @@ export default function Projects() {
         </div>
       </section>
 
-      {filter === 'Graphic Design' && <GraphicsSection />}
-      {visible.map((p, i) => (
-        <Fragment key={p.slug}>
-        <section id={p.slug} className="screen" style={{ ['--h' as string]: 1 }}>
-          <div className="wrap grid h-full grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
-            <div className="flex flex-col lg:col-span-5 lg:row-start-1 lg:h-full">
-              <MarginWord word={['研究', 'お金', '留学'][projects.indexOf(p) % 3]} />
-              <p className="meta">
-                {String(projects.indexOf(p) + 1).padStart(2, '0')} · {p.category} · {p.year}
-              </p>
-              <h2 className="t-h2 mt-3">{p.title}</h2>
-              <p className="mt-3 text-lg text-ink">{p.client}</p>
-              <p className="mt-6 max-w-[46ch] text-ink">{p.tagline}</p>
-              <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6">
-                <div>
-                  <dt className="meta">Role</dt>
-                  <dd className="text-ink">{p.role}</dd>
-                </div>
-                <div>
-                  <dt className="meta">Tools</dt>
-                  <dd className="text-ink">{p.tools.join(', ')}</dd>
-                </div>
-                <div className="col-span-2">
-                  <dt className="meta">Scope</dt>
-                  <dd className="text-ink">{p.scope.join(', ')}</dd>
-                </div>
-              </dl>
-              <button type="button" onClick={() => open(p)} className="btn btn-primary mt-8">
-                Read the {p.title} case study
-              </button>
-                          <Shelf items={[[[Ramen, Onigiri, Dango][i % 3], ['ラーメン', 'おにぎり', 'だんご'][i % 3]], [[Koi, Daruma, Neko][i % 3], ['鯉', 'だるま', '招き猫'][i % 3]], [[Sakura, Fan, Tea][i % 3], ['桜', '扇子', 'お茶'][i % 3]]]} />
-</div>
-            <Gutter items={[[Kumo, Fan, Sushi][i % 3], Sakura]} />
-
-            <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
-              <button type="button" onClick={() => open(p)} aria-label={`Open ${p.title}`} className="frame zoom block aspect-video">
-                <Shot src={p.thumbnail} alt={`${p.title} main screens`} loading={i === 0 ? 'eager' : 'lazy'} />
-              </button>
-              {p.caseStudy.gallery[0] && (
-                <div className="frame zoom aspect-video">
-                  <Shot src={p.caseStudy.gallery[0].src} alt={p.caseStudy.gallery[0].caption} loading="lazy" />
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-        {showGraphics && i === graphicsAfter && <GraphicsSection />}
-        </Fragment>
-      ))}
+      {show('UI/UX') &&
+        projects.map((p, i) => (
+          <ProjectSection
+            key={p.slug}
+            p={p}
+            i={i}
+            word={['研究', 'お金', '留学'][i % 3]}
+            meta={`${String(i + 1).padStart(2, '0')} · UI/UX · ${p.category} · ${p.year}`}
+            onOpen={open}
+          />
+        ))}
+      {show('Personal') &&
+        personalProjects.map((p, i) => (
+          <ProjectSection
+            key={p.slug}
+            p={p}
+            i={i + 1}
+            word="日本語"
+            meta={`Personal project · Web app · ${p.year}`}
+            onOpen={open}
+            shelf={[[Daruma, 'だるま'], [Koi, '鯉'], [Sushi, 'すし']]}
+            gutter={[Kumo, Sakura]}
+            gutterWord="がんばろう"
+          />
+        ))}
+      {show('Graphics') && <GraphicsSection />}
 
       <ProjectModal project={active} onClose={close} />
     </>
+  );
+}
+
+type ShelfItems = Parameters<typeof Shelf>[0]['items'];
+type GutterItems = Parameters<typeof Gutter>[0]['items'];
+
+/** One case study on one screen: the facts on the left, two screens on the right. */
+function ProjectSection({
+  p,
+  i,
+  word,
+  meta,
+  onOpen,
+  shelf,
+  gutter,
+  gutterWord,
+}: {
+  p: Project;
+  i: number;
+  word: string;
+  meta: string;
+  onOpen: (p: Project) => void;
+  shelf?: ShelfItems;
+  gutter?: GutterItems;
+  gutterWord?: string;
+}) {
+  return (
+    <section id={p.slug} className="screen" style={{ ['--h' as string]: 1 }}>
+      <div className="wrap grid h-full grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
+        <div className="flex flex-col lg:col-span-5 lg:row-start-1 lg:h-full">
+          <MarginWord word={word} />
+          <p className="meta">{meta}</p>
+          <h2 className="t-h2 mt-3">{p.title}</h2>
+          <p className="mt-3 text-lg text-ink">{p.client}</p>
+          <p className="mt-6 max-w-[46ch] text-ink">{p.tagline}</p>
+          <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6">
+            <div>
+              <dt className="meta">Role</dt>
+              <dd className="text-ink">{p.role}</dd>
+            </div>
+            <div>
+              <dt className="meta">Tools</dt>
+              <dd className="text-ink">{p.tools.join(', ')}</dd>
+            </div>
+            <div className="col-span-2">
+              <dt className="meta">Scope</dt>
+              <dd className="text-ink">{p.scope.join(', ')}</dd>
+            </div>
+          </dl>
+          <button type="button" onClick={() => onOpen(p)} className="btn btn-primary mt-8">
+            Read the {p.title} case study
+          </button>
+          <Shelf items={shelf ?? [[[Ramen, Onigiri, Dango][i % 3], ['ラーメン', 'おにぎり', 'だんご'][i % 3]], [[Koi, Daruma, Neko][i % 3], ['鯉', 'だるま', '招き猫'][i % 3]], [[Sakura, Fan, Tea][i % 3], ['桜', '扇子', 'お茶'][i % 3]]]} />
+        </div>
+        <Gutter items={gutter ?? [[Kumo, Fan, Sushi][i % 3], Sakura]} word={gutterWord} />
+
+        <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
+          <button type="button" onClick={() => onOpen(p)} aria-label={`Open ${p.title}`} className="frame zoom block aspect-video">
+            <Shot src={p.thumbnail} alt={`${p.title} main screens`} loading={i === 0 ? 'eager' : 'lazy'} />
+          </button>
+          {p.caseStudy.gallery[0] && (
+            <div className="frame zoom aspect-video">
+              <Shot src={p.caseStudy.gallery[0].src} alt={p.caseStudy.gallery[0].caption} loading="lazy" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 

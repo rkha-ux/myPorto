@@ -1,12 +1,12 @@
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { portfolioData, type Project } from '../data/portfolioData';
+import { personalProjects, portfolioData, type Project } from '../data/portfolioData';
 
 /** Syncs the open case study with `?project=<slug>` so details are deep-linkable. */
 export function useProjectModal() {
   const [params, setParams] = useSearchParams();
   const slug = params.get('project');
-  const active = portfolioData.projects.find((p) => p.slug === slug) ?? null;
+  const active = [...portfolioData.projects, ...personalProjects].find((p) => p.slug === slug) ?? null;
 
   const open = useCallback(
     (p: Project) =>

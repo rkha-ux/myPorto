@@ -7,7 +7,8 @@
 /* ---------- Types ---------- */
 
 export const PROJECT_CATEGORIES = ['Web Platform', 'Mobile App'] as const;
-export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+/** Personal projects are kept out of the UI/UX filters and get their own block on /projects. */
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number] | 'Personal Project';
 
 export type SocialIcon =
   | 'mail'
@@ -605,7 +606,7 @@ export const portfolioData: PortfolioData = {
   ],
 };
 
-/** Graphic design: event posters, shown on /projects between the UI/UX case studies. */
+/** Graphic design: event posters, shown last on /projects, after the case studies. */
 export const graphicDesign = {
   title: 'Event posters for BPM HIMA IF',
   client: 'BPM IF, Telkom University · Media and Communication Division',
@@ -626,3 +627,75 @@ export const graphicDesign = {
     },
   ],
 };
+
+/** Personal projects: things built for my own use, shown on /projects after the UI/UX case studies. */
+export const personalProjects: Project[] = [
+  {
+    slug: 'kuro-sensei',
+    title: 'Kuro Sensei',
+    client: 'Personal project · Japanese study',
+    tagline:
+      'A voice tutor I built to practise speaking Japanese. You talk out loud, it answers at your JLPT level with furigana, and when you slip it says the fix in English, then carries on in Japanese.',
+    category: 'Personal Project',
+    year: '2026',
+    role: 'Designer and developer',
+    scope: ['Voice conversation', 'Prompt design', 'Correction UX', 'Web app'],
+    tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'VOICEVOX'],
+    summary:
+      'Kuro Sensei is a web app for speaking practice. Pick a JLPT level from N5 to N1, casual or polite speech and a topic, then talk. Every reply comes with furigana, romaji and a translation, and every real mistake gets a short correction card.',
+    thumbnail: '/images/projects/kuro-hero.jpg',
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/rkha-ux/Kuro-Sensei' }],
+    caseStudy: {
+      context:
+        'I study Japanese on my own. Apps taught me to read and pick answers, but I had nobody to speak with, so I froze whenever I had to say a full sentence. I wanted a partner that would talk with me at my level every day and not get tired of my mistakes.',
+      challenge:
+        'Most chat tutors stop the talk to teach a grammar lesson, or they correct things that were already right. Kuro had to stay in Japanese, catch only the mistakes that matter, explain them in a line or two of English, and answer fast enough that speaking out loud still feels like a conversation.',
+      approach: [
+        {
+          phase: '01',
+          title: 'A conversation that never stops for a lesson',
+          detail:
+            'Each reply is structured JSON: the Japanese answer with furigana, and an optional correction with what you said, the natural version, romaji, a pitch-accent tip and a short English reason. The prompt reads your turn in context, so a correct short answer is never "fixed" into a question.',
+        },
+        {
+          phase: '02',
+          title: 'Voice in, voice out',
+          detail:
+            'Hands-free listening or push-to-talk on Space. Audio mode sends your actual voice to Gemini so it can check pronunciation and pitch accent. Replies are spoken by VOICEVOX, Gemini TTS or ElevenLabs in one of three voices, at 0.75x to 1.25x, with the browser voice as a fallback.',
+        },
+        {
+          phase: '03',
+          title: 'Fast enough to keep talking',
+          detail:
+            'A cached fast model answers first, with time limits and fallback models when one is slow, and the voice audio streams in while it is still being made. Replies stay short. Chats are saved in the browser, and a demo mode runs without an API key.',
+        },
+      ],
+      deliverables: [
+        'Tutor screen with a voice orb, furigana replies, romaji, translation and slow replay',
+        'Correction cards for pronunciation, grammar, phrasing and translation, with follow-up questions in English',
+        'Settings for JLPT level N5–N1, casual or polite speech, six topics or your own, voice and speed',
+        'Landing page, chat history sidebar and a Next.js API for chat, speech, explanations and health checks',
+      ],
+      outcome:
+        'I use it to practise speaking a few times a week. It gave me what the apps could not: answering out loud, in Japanese, without stopping, and knowing straight away when a sentence came out wrong.',
+      metrics: [
+        { value: 'N5–N1', label: 'Every JLPT level' },
+        { value: '4 voice engines', label: 'VOICEVOX · Gemini · ElevenLabs · browser' },
+      ],
+      gallery: [
+        {
+          src: '/images/projects/kuro-features.jpg',
+          caption: 'Each mistake explained in English with a follow-up chat, and voice speed and JLPT level settings',
+        },
+        {
+          src: '/images/projects/kuro-voices.jpg',
+          caption: 'Three voices and the speech engines behind them',
+        },
+        {
+          src: '/images/projects/kuro-tutor.jpg',
+          caption: 'The tutor screen in Free Talk at N4, casual speech, with a furigana reply',
+        },
+      ],
+    },
+  },
+];
