@@ -1,0 +1,301 @@
+@import 'tailwindcss';
+
+/* Organic minimalism with hand-drawn marks, in the Marina colours.
+   Dealt: hero split, type Host Grotesk (VI-02), nav-centre, footer-dark, close-photo,
+   rhythm space, buttons tonal, radius soft, moment picture-develops. */
+@theme {
+  --color-bg: #fff1e7;      /* sand: the page */
+  --color-card: #fff8f3;    /* lighter sand: raised surfaces */
+  --color-white: #ffffff;
+  --color-navy: #326080;    /* nautical blue: headings, actions */
+  --color-ink: #1e3a4c;     /* deep navy: text, the dark band */
+  --color-muted: #304b5e;   /* secondary text, 7.6:1 on sand */
+  --color-sky: #b5d2e6;     /* sky: blobs, tonal buttons */
+  --color-line: #d9c9bc;    /* hairline on sand */
+  --color-accent: #805232;  /* chestnut: the hand-drawn marks */
+  --color-shu: #c8553d;     /* shu, torii vermilion: the seal and the Japan drawings */
+
+  --font-display: 'Host Grotesk', system-ui, sans-serif;
+  --font-sans: 'Host Grotesk', system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  --font-jp: 'Hachi Maru Pop', 'Caveat', cursive;
+  --font-jp-big: 'Mochiy Pop One', 'Hachi Maru Pop', sans-serif;
+
+  --radius-soft: 14px;
+  --radius-lg: 28px;
+}
+
+:root {
+  --header: 72px;
+  --gut: 20px;
+  --pad-t: calc(var(--header) + 40px);
+  --pad-b: 48px;
+}
+@media (min-width: 768px) {
+  :root { --gut: 40px; }
+}
+@media (min-width: 1024px) {
+  :root { --gut: 80px; --pad-t: calc(var(--header) + 48px); --pad-b: 88px; }
+}
+
+@layer base {
+  #root {
+    display: contents;
+  }
+  html {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-navy;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* The one container: 1280 wide, equal gutters. */
+  .wrap {
+    width: min(100% - 2 * var(--gut), 1280px);
+    margin-inline: auto;
+  }
+
+  /* A section is one screen (--h: 1) or two (--h: 2) on a laptop; it grows on small screens. */
+  .screen {
+    position: relative;
+    min-height: calc(var(--h, 1) * 100svh);
+    padding-top: var(--pad-t);
+    padding-bottom: var(--pad-b);
+  }
+  @media (max-width: 1023px) {
+    .screen:not(.hero) { display: flex; flex-direction: column; justify-content: center; }
+  }
+  @media (min-width: 1024px) {
+    .screen { height: calc(var(--h, 1) * 100svh); min-height: 0; overflow: clip; }
+  }
+
+  .t-h1 {
+    font-size: clamp(2.5rem, 1.2rem + 3.6vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .t-h2 {
+    font-size: clamp(2rem, 1.35rem + 1.9vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .t-h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
+    line-height: 1.5;
+    @apply text-muted;
+  }
+  .meta {
+    @apply text-sm text-muted;
+    font-variant-numeric: tabular-nums;
+  }
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    line-height: 1;
+    @apply text-accent;
+  }
+
+  /* Buttons: tonal. One solid primary, one sky-tinted secondary. Step on hover, press on click. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-[15px] font-medium;
+    height: 48px;
+    padding-inline: 22px;
+    border-radius: var(--radius-soft);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn-primary { @apply bg-navy text-bg hover:bg-ink; }
+  .btn-tonal { @apply bg-sky/60 text-ink hover:bg-sky; }
+  .btn-light { @apply bg-bg text-ink hover:bg-white; }
+
+  /* Underline that draws on hover. */
+  .link-draw {
+    position: relative;
+    transition: color 0.2s ease;
+  }
+  .link-draw::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1em;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-draw.inline-flex::after { bottom: 0.55rem; }
+  .link-draw:hover::after,
+  .link-draw[aria-current='page']::after,
+  a:hover > .link-draw::after {
+    transform: scaleX(1);
+  }
+
+  /* A photograph in a soft frame that zooms a little on hover. */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    @apply bg-sky/40;
+  }
+  .frame > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .zoom:hover .frame > img,
+  .frame.zoom:hover > img { transform: scale(1.03); }
+  .frame.natural > img { position: static; }
+
+  /* A linked card lifts 2px. */
+  .lift { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .lift:hover { transform: translateY(-2px); }
+}
+
+/* ---------- Hand-drawn marks: they draw themselves once ---------- */
+.doodle path,
+.doodle ellipse,
+.doodle circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
+}
+.doodle.late path { animation-delay: 1.1s; }
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* The big scribble draws slower, like a pen filling the shape. */
+.doodle.scribble path { animation-duration: 2.4s; animation-delay: 0.2s; }
+
+/* A cut-out photograph with a white sticker edge. */
+.sticker {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(0 10px 18px rgb(30 58 76 / 0.18));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sticker:hover { transform: rotate(-2deg) translateY(-4px); }
+
+/* The red seal. */
+@layer components {
+.hanko {
+  display: inline-grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 10px;
+  border: 2.5px solid var(--color-shu);
+  color: var(--color-shu);
+  font-family: var(--font-jp);
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  writing-mode: vertical-rl;
+  box-shadow: inset 0 0 0 2px rgb(255 241 231), inset 0 0 0 3.5px var(--color-shu);
+}
+}
+/* Content sits over the decoration layer. */
+.screen > .wrap { position: relative; z-index: 1; }
+.jp,
+.kana {
+  font-family: var(--font-jp);
+  @apply text-shu;
+}
+.kana-big {
+  font-family: var(--font-jp-big);
+  @apply text-shu;
+}
+
+/* ---------- Hero entrance ---------- */
+.m-enter [data-enter] .hero-text > * {
+  animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.m-enter [data-enter] .hero-text > *:nth-child(2) { animation-delay: 0.12s; }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Hand-drawn underline and loop round a word (pseudo-elements, drawn left to right) ---------- */
+.u-squiggle,
+.u-loop {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.u-squiggle::after,
+.u-loop::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  clip-path: inset(0 100% 0 0);
+  animation: reveal 1s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
+}
+.u-squiggle::after {
+  left: 0;
+  right: 0;
+  bottom: -0.16em;
+  height: 0.2em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 18' preserveAspectRatio='none'%3E%3Cpath d='M3 11c18-9 30 7 48-1s30-8 46 0 32 7 50-1 34-7 70 1' fill='none' stroke='%23805232' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.u-loop::after {
+  inset: -0.18em -0.32em -0.14em -0.3em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath d='M150 8C88 2 20 14 9 42c-10 27 52 42 118 40 64-2 108-18 104-42C227 14 170 4 104 9 72 12 52 18 40 24' fill='none' stroke='%23805232' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+@keyframes reveal {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* The float card's dot breathes. */
+.breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up {
+  animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+  .u-squiggle::after, .u-loop::after { clip-path: none; }
+}
