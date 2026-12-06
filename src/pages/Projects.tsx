@@ -34,7 +34,7 @@ export default function Projects() {
             </h1>
             <p className="lead mt-6 max-w-[40ch]">
               A journal platform, a multi-bank wallet, a study-abroad tool and a train app for Japan come first. After
-              them: Kuro Sensei, a voice tutor I built to practise my Japanese, and event posters for the student council.
+              them: ChottoBot, a voice tutor I built to practise my Japanese, and event posters for the student council.
             </p>
             <div role="tablist" aria-label="Filter projects" className="mt-8 inline-flex max-w-full gap-1 self-start rounded-full bg-sky/45 p-1">
               {FILTERS.map((f) => (

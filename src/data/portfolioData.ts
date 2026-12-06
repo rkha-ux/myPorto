@@ -702,25 +702,25 @@ export const graphicDesign = {
 /** Personal projects: things built for my own use, shown on /projects after the UI/UX case studies. */
 export const personalProjects: Project[] = [
   {
-    slug: 'kuro-sensei',
-    title: 'Kuro Sensei',
+    slug: 'chottobot',
+    title: 'ChottoBot',
     client: 'Personal project · Japanese study',
     tagline:
-      'A voice tutor I built to practise Japanese. You talk out loud and it answers at your JLPT level with furigana, fixing slips in English. A reading mode scores you reading a passage aloud, then quizzes you on it.',
+      'A voice tutor I built to practise Japanese. You talk out loud and it answers at your JLPT level with furigana, fixing slips in English. A reading mode scores you reading a passage aloud, and a listening mode has you write down what an anime or drama character just said.',
     category: 'Personal Project',
     year: '2026',
     role: 'Designer and developer',
-    scope: ['Voice conversation', 'Reading practice', 'Prompt design', 'Correction UX'],
+    scope: ['Voice conversation', 'Reading practice', 'Listening practice', 'Prompt design', 'Correction UX'],
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'VOICEVOX'],
     summary:
-      'Kuro Sensei is a web app for speaking and reading practice. Pick a JLPT level from N5 to N1, casual or polite speech and a topic, then talk, or read a passage aloud and answer questions on it. Every reply comes with furigana, romaji and a translation, and every real mistake gets a short correction card.',
-    thumbnail: '/images/projects/kuro-hero.jpg',
+      'ChottoBot is a web app for speaking and reading practice. Pick a JLPT level from N5 to N1, casual or polite speech and a topic, then talk, read a passage aloud and answer questions on it, or listen to a character and write down their line. Every reply comes with furigana, romaji and a translation, and every real mistake gets a short correction card.',
+    thumbnail: '/images/projects/chottobot-hero.jpg',
     links: [{ label: 'Source on GitHub', href: 'https://github.com/rkha-ux/Kuro-Sensei' }],
     caseStudy: {
       context:
         'I study Japanese on my own. Apps taught me to read and pick answers, but I had nobody to speak with, so I froze whenever I had to say a full sentence. I wanted a partner that would talk with me at my level every day and not get tired of my mistakes.',
       challenge:
-        'Most chat tutors stop the talk to teach a grammar lesson, or they correct things that were already right. Kuro had to stay in Japanese, catch only the mistakes that matter, explain them in a line or two of English, and answer fast enough that speaking out loud still feels like a conversation.',
+        'Most chat tutors stop the talk to teach a grammar lesson, or they correct things that were already right. ChottoBot had to stay in Japanese, catch only the mistakes that matter, explain them in a line or two of English, and answer fast enough that speaking out loud still feels like a conversation.',
       approach: [
         {
           phase: '01',
@@ -744,7 +744,13 @@ export const personalProjects: Project[] = [
           phase: '04',
           title: 'Reading practice and real-life slang',
           detail:
-            'A second mode writes a short passage at your level on a topic you pick, with furigana you can hide. You read it aloud and Kuro marks each word as clear, nearly or missed, then asks three multiple-choice questions and short answers in Japanese that it grades. In conversation, Kuro now recognises slang like マジ, 草 or エモい, explains it in a note, and only corrects it when you are speaking politely.',
+            'A second mode writes a short passage at your level on a topic you pick, with furigana you can hide. You read it aloud and ChottoBot marks each word as clear, nearly or missed, then asks three multiple-choice questions and short answers in Japanese that it grades. In conversation, ChottoBot now recognises slang like マジ, 草 or エモい, explains it in a note, and only corrects it when you are speaking politely.',
+        },
+        {
+          phase: '05',
+          title: 'Listening, scored sound by sound',
+          detail:
+            'A third mode writes one line for a made-up anime or drama character (a tsundere, a cool senpai, a villain) and voices it in a matching voice. You write what you heard in kana or kanji. Both sides are compared as hiragana, so the score counts sounds, not spelling, and a colour-coded line shows what you misheard, missed or added. Each mistake is labelled as a sound, verb, grammar, particle or word problem, with the reading, the romaji and, for verbs, the dictionary form beside the form used. Your average, best score and streak stay in the browser.',
         },
       ],
       deliverables: [
@@ -752,34 +758,39 @@ export const personalProjects: Project[] = [
         'Correction cards for pronunciation, grammar, phrasing and translation, with follow-up questions in English',
         'Settings for JLPT level N5–N1, casual or polite speech, six topics or your own, voice and speed',
         'Reading practice: passages at N5–N1 in five genres or your own topic, a per-word pronunciation score and a graded quiz',
+        'Listening practice: original character lines at N5–N1, an accuracy score from 0 to 100, a sound-by-sound comparison and notes on each mistake',
         'Slang notes for casual and internet Japanese, with the neutral word a textbook would use',
-        'Landing page, logo, chat history sidebar and a Next.js API for chat, reading, speech, explanations and health checks',
+        'Landing page, logo, chat history sidebar and a Next.js API for chat, reading, listening, speech, explanations and health checks',
       ],
       outcome:
-        'I use it to practise speaking and reading a few times a week. It gave me what the apps could not: answering out loud, in Japanese, without stopping, and knowing straight away when a sentence or a word came out wrong.',
+        'I use it to practise speaking and reading a few times a week. It gave me what the apps could not: answering out loud, in Japanese, without stopping, knowing straight away when a sentence or a word came out wrong, and training my ear on fast, casual lines like the ones in anime.',
       metrics: [
         { value: 'N5–N1', label: 'Every JLPT level' },
-        { value: '2 modes', label: 'Talk · Read' },
+        { value: '3 modes', label: 'Talk · Read · Listen' },
       ],
       gallery: [
         {
-          src: '/images/projects/kuro-reading.jpg',
+          src: '/images/projects/chottobot-listen.jpg',
+          caption: 'Listening practice: an N4 line from a tsundere character, scored 94, with the missed sound marked and explained',
+        },
+        {
+          src: '/images/projects/chottobot-reading.jpg',
           caption: 'Reading practice: an N4 passage with furigana, and the read-aloud panel that scores your pronunciation',
         },
         {
-          src: '/images/projects/kuro-quiz.jpg',
+          src: '/images/projects/chottobot-quiz.jpg',
           caption: 'The comprehension quiz beside the passage: main idea, detail and nuance questions',
         },
         {
-          src: '/images/projects/kuro-features.jpg',
+          src: '/images/projects/chottobot-features.jpg',
           caption: 'Each mistake explained in English with a follow-up chat, and voice speed and JLPT level settings',
         },
         {
-          src: '/images/projects/kuro-voices.jpg',
+          src: '/images/projects/chottobot-voices.jpg',
           caption: 'Three voices and the speech engines behind them',
         },
         {
-          src: '/images/projects/kuro-tutor.jpg',
+          src: '/images/projects/chottobot-tutor.jpg',
           caption: 'The tutor screen in Free Talk at N4, casual speech, with a furigana reply',
         },
       ],
