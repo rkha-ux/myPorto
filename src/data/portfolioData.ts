@@ -166,7 +166,7 @@ export const portfolioData: PortfolioData = {
   meta: {
     title: 'Rakha Anargya Wibowo, UI/UX designer',
     description:
-      'Rakha Anargya Wibowo, a UI/UX designer and Informatics student at Telkom University in Bandung. Case studies for a journal platform, a bank wallet and a study-abroad tool.',
+      'Rakha Anargya Wibowo, a UI/UX designer and Informatics student at Telkom University in Bandung. Case studies for a journal platform, a bank wallet, a study-abroad tool and a train app for Japan.',
     accentColor: '#805232', // Marina Chestnut accent.
   },
 
@@ -221,7 +221,7 @@ export const portfolioData: PortfolioData = {
   highlights: [
     { value: '3.55', label: 'GPA / 4.00 (Intl. Class)' },
     { value: '60+', label: 'Students taught in OS Lab' },
-    { value: '03', label: 'UI/UX Case Studies' },
+    { value: '04', label: 'UI/UX Case Studies' },
   ],
 
   navigation: [
@@ -432,6 +432,77 @@ export const portfolioData: PortfolioData = {
           {
             src: '/images/projects/interlect-consult-ai.jpg',
             caption: 'Consult with Professionals directory next to the AI Education Assistant widget',
+          },
+        ],
+      },
+    },
+    {
+      slug: 'ekihub',
+      title: 'EkiHub',
+      client: 'Mobile Travel Concept',
+      tagline:
+        'A train app for travelling Japan without the stress: find a calm route, book the Shinkansen, follow the walk from platform to gate, and keep your Suica or ICOCA in one wallet.',
+      category: 'Mobile App',
+      year: '2026',
+      role: 'UI/UX Designer',
+      scope: ['Mobile App Design', 'Journey Guidance', 'IC Card Wallet', 'Bilingual JP/EN'],
+      tools: ['Figma', 'HTML, CSS & JavaScript'],
+      summary:
+        'EkiHub plans a train trip around how calm it feels, not just how fast it is. It books the seat, counts down to boarding, walks you through big stations step by step, and keeps transit IC cards and their balance in the same app, in Japanese or English.',
+      thumbnail: '/images/projects/ekihub-hero.jpg',
+      caseStudy: {
+        context:
+          'Japan’s trains are fast and on time, but a first visit can still be stressful. Tokyo Station has dozens of exits, a transfer at Nagoya can leave six minutes, and route apps rank trips by speed. Travellers also juggle a separate app or machine for their Suica balance.',
+        challenge:
+          'Design one app that takes a nervous traveller from “where do I want to go?” to sitting in the right seat, and keeps them informed when something changes, without walls of timetable data. Every screen had to work in Japanese and English.',
+        approach: [
+          {
+            phase: '01',
+            title: 'Routes ranked by how easy they are',
+            detail:
+              'Search results open on an “Easy” filter next to Fastest, Cheapest, Less walking and Step-free. The recommended trip says why it is easy: no transfers, reserved seats, 18 minutes to spare. Tight changes and unreserved-only trains are flagged in amber before you book.',
+          },
+          {
+            phase: '02',
+            title: 'From the gate to the right car',
+            detail:
+              'After booking, the trip becomes a timeline with a boarding countdown. At the station it breaks the walk into short steps: which gates, which signs to follow, where the elevator is and how many minutes it takes. Station pages list platform to exit and facilities like toilets and lockers.',
+          },
+          {
+            phase: '03',
+            title: 'IC cards and help in the same place',
+            detail:
+              'The wallet holds Suica, ICOCA, PASMO and other transit cards. Hold a card to the phone to read its balance, top up in ¥1,000 steps, and see if the balance covers the next trip. Service updates say first whether your own train is affected, and a help screen starts from plain problems like “I missed my train”.',
+          },
+        ],
+        deliverables: [
+          '17 interactive mobile screens, switchable between Japanese and English',
+          'Route search, results, seat selection, booking and ticket flows',
+          'Journey timeline with boarding countdown, station walking steps and station info',
+          'IC card wallet with card reading, top-up, explore-nearby, service updates and help',
+        ],
+        outcome:
+          'A clickable prototype that covers a full Tokyo to Kyoto trip, from search to arrival, with the IC card wallet and help built in. Each screen answers the question a traveller has at that moment, in their own language.',
+        metrics: [
+          { value: '17 Screens', label: 'End-to-end trip flow' },
+          { value: 'JP · EN', label: 'Every screen in both languages' },
+        ],
+        gallery: [
+          {
+            src: '/images/projects/ekihub-booking.jpg',
+            caption: 'Booking review with seat choice, the confirmation screen and the ticket with its gate QR code',
+          },
+          {
+            src: '/images/projects/ekihub-ic.jpg',
+            caption: 'IC card wallet, reading a PASMO card by holding it to the phone, and a finished top-up',
+          },
+          {
+            src: '/images/projects/ekihub-explore.jpg',
+            caption: 'Places you can reach and get back from before your train, a spot page and a station guide',
+          },
+          {
+            src: '/images/projects/ekihub-help.jpg',
+            caption: 'Service updates that start with your own trip, the help screen and travel preferences',
           },
         ],
       },

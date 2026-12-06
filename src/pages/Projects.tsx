@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { graphicDesign, personalProjects, portfolioData, type Project } from '../data/portfolioData';
 import ProjectModal from '../components/ProjectModal';
-import { Blob, Dango, Daruma, Fan, Gutter, Koi, Kumo, MarginWord, Neko, Onigiri, Ramen, Sakura, Shelf, Spark, Sushi, Tea } from '../components/Doodle';
+import { Blob, Dango, Daruma, Fan, Gutter, Koi, Kumo, Lantern, MarginWord, Neko, Onigiri, Ramen, Sakura, Shelf, Spark, Sushi, Tea, Torii } from '../components/Doodle';
 import { useProjectModal } from '../hooks/useProjectModal';
 import Shot from '../components/Img';
 
@@ -33,8 +33,8 @@ export default function Projects() {
               <span className="u-squiggle">things I build</span>
             </h1>
             <p className="lead mt-6 max-w-[40ch]">
-              A journal platform, a multi-bank wallet and a study-abroad tool come first. After them: Kuro Sensei, a
-              voice tutor I built to practise my Japanese, and event posters for the student council.
+              A journal platform, a multi-bank wallet, a study-abroad tool and a train app for Japan come first. After
+              them: Kuro Sensei, a voice tutor I built to practise my Japanese, and event posters for the student council.
             </p>
             <div role="tablist" aria-label="Filter projects" className="mt-8 inline-flex max-w-full gap-1 self-start rounded-full bg-sky/45 p-1">
               {FILTERS.map((f) => (
@@ -56,16 +56,17 @@ export default function Projects() {
 
           <div className="relative min-h-[320px] lg:col-span-6 lg:col-start-7 lg:h-full">
             <Blob variant={2} className="absolute inset-[6%] h-[88%] w-[88%] text-sky" />
-            <Ramen late className="absolute right-[4%] bottom-[2%] z-20 w-[18%] text-shu" />
+            <Ramen late className="absolute bottom-[1%] left-[4%] z-20 w-[15%] text-shu" />
             <Onigiri className="absolute top-[2%] right-[8%] z-20 w-[12%] -rotate-12 text-accent" />
-            <Spark late className="absolute bottom-[30%] left-0 z-20 w-8 text-accent" />
+            <Spark late className="absolute top-[56%] right-[12%] z-20 w-8 text-accent" />
             {projects.map((p, i) => {
               const src = p.caseStudy.gallery[2]?.src ?? p.thumbnail;
               const place = [
-                'left-0 top-0 w-[62%]',
-                'right-0 top-[32%] w-[58%]',
-                'left-[10%] bottom-0 w-[56%]',
-              ][i % 3];
+                'left-0 top-[4%] w-[54%]',
+                'right-0 top-[22%] w-[52%]',
+                'left-[3%] top-[48%] w-[52%]',
+                'right-[5%] bottom-[3%] w-[54%]',
+              ][i % 4];
               return (
                 <button
                   key={p.slug}
@@ -89,9 +90,14 @@ export default function Projects() {
             key={p.slug}
             p={p}
             i={i}
-            word={['研究', 'お金', '留学'][i % 3]}
+            word={['研究', 'お金', '留学', '駅'][i % 4]}
             meta={`${String(i + 1).padStart(2, '0')} · UI/UX · ${p.category} · ${p.year}`}
             onOpen={open}
+            {...(p.slug === 'ekihub' && {
+              shelf: [[Torii, '鳥居'], [Lantern, '提灯'], [Ramen, 'ラーメン']] as ShelfItems,
+              gutter: [Kumo, Spark],
+              gutterWord: 'えき',
+            })}
           />
         ))}
       {show('Personal') &&

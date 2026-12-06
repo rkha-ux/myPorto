@@ -129,17 +129,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Work: the three case studies. */}
+      {/* 3. Work: the four case studies. */}
       <section id="work" className="screen" style={{ ['--h' as string]: 1 }}>
         <div className="wrap flex h-full flex-col">
           <MarginWord word="作品" />
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="t-h2 max-w-[22ch]">Science for Humanity Press, WePay and Interlect</h2>
+            <h2 className="t-h2 max-w-[24ch]">Science for Humanity Press, WePay, Interlect and EkiHub</h2>
             <Link to="/projects" className="link-draw inline-flex min-h-11 items-center text-[15px] text-navy">
               See all projects
             </Link>
           </div>
-          <ul className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {projects.map((p) => (
               <li key={p.slug}>
                 <ProjectCard project={p} onOpen={open} />
