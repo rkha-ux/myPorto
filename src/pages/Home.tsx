@@ -120,7 +120,7 @@ export default function Home() {
               ref={develop as React.RefObject<HTMLElement>}
               data-moment="picture-develops"
               data-moment-opts='{"look":"film","focus":[0.5,0.45]}'
-              className="frame relative m-0 w-full max-lg:h-auto lg:h-[max(calc(100svh-var(--pad-t)-var(--pad-b)),560px)] lg:w-auto lg:max-w-full"
+              className="frame relative m-0 w-full max-lg:h-auto lg:h-full lg:min-h-[560px] lg:w-auto lg:max-w-full"
               style={{ aspectRatio: String(ratioOf(profile.secondaryAvatar)) }}
             >
               <img src={profile.secondaryAvatar} alt="Rakha with a lecturer and a classmate at Hanyang University, Seoul" loading="lazy" />
