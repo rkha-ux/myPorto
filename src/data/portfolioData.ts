@@ -706,14 +706,14 @@ export const personalProjects: Project[] = [
     title: 'Kuro Sensei',
     client: 'Personal project · Japanese study',
     tagline:
-      'A voice tutor I built to practise speaking Japanese. You talk out loud, it answers at your JLPT level with furigana, and when you slip it says the fix in English, then carries on in Japanese.',
+      'A voice tutor I built to practise Japanese. You talk out loud and it answers at your JLPT level with furigana, fixing slips in English. A reading mode scores you reading a passage aloud, then quizzes you on it.',
     category: 'Personal Project',
     year: '2026',
     role: 'Designer and developer',
-    scope: ['Voice conversation', 'Prompt design', 'Correction UX', 'Web app'],
+    scope: ['Voice conversation', 'Reading practice', 'Prompt design', 'Correction UX'],
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'VOICEVOX'],
     summary:
-      'Kuro Sensei is a web app for speaking practice. Pick a JLPT level from N5 to N1, casual or polite speech and a topic, then talk. Every reply comes with furigana, romaji and a translation, and every real mistake gets a short correction card.',
+      'Kuro Sensei is a web app for speaking and reading practice. Pick a JLPT level from N5 to N1, casual or polite speech and a topic, then talk, or read a passage aloud and answer questions on it. Every reply comes with furigana, romaji and a translation, and every real mistake gets a short correction card.',
     thumbnail: '/images/projects/kuro-hero.jpg',
     links: [{ label: 'Source on GitHub', href: 'https://github.com/rkha-ux/Kuro-Sensei' }],
     caseStudy: {
@@ -740,20 +740,36 @@ export const personalProjects: Project[] = [
           detail:
             'A cached fast model answers first, with time limits and fallback models when one is slow, and the voice audio streams in while it is still being made. Replies stay short. Chats are saved in the browser, and a demo mode runs without an API key.',
         },
+        {
+          phase: '04',
+          title: 'Reading practice and real-life slang',
+          detail:
+            'A second mode writes a short passage at your level on a topic you pick, with furigana you can hide. You read it aloud and Kuro marks each word as clear, nearly or missed, then asks three multiple-choice questions and short answers in Japanese that it grades. In conversation, Kuro now recognises slang like マジ, 草 or エモい, explains it in a note, and only corrects it when you are speaking politely.',
+        },
       ],
       deliverables: [
         'Tutor screen with a voice orb, furigana replies, romaji, translation and slow replay',
         'Correction cards for pronunciation, grammar, phrasing and translation, with follow-up questions in English',
         'Settings for JLPT level N5–N1, casual or polite speech, six topics or your own, voice and speed',
-        'Landing page, chat history sidebar and a Next.js API for chat, speech, explanations and health checks',
+        'Reading practice: passages at N5–N1 in five genres or your own topic, a per-word pronunciation score and a graded quiz',
+        'Slang notes for casual and internet Japanese, with the neutral word a textbook would use',
+        'Landing page, logo, chat history sidebar and a Next.js API for chat, reading, speech, explanations and health checks',
       ],
       outcome:
-        'I use it to practise speaking a few times a week. It gave me what the apps could not: answering out loud, in Japanese, without stopping, and knowing straight away when a sentence came out wrong.',
+        'I use it to practise speaking and reading a few times a week. It gave me what the apps could not: answering out loud, in Japanese, without stopping, and knowing straight away when a sentence or a word came out wrong.',
       metrics: [
         { value: 'N5–N1', label: 'Every JLPT level' },
-        { value: '4 voice engines', label: 'VOICEVOX · Gemini · ElevenLabs · browser' },
+        { value: '2 modes', label: 'Talk · Read' },
       ],
       gallery: [
+        {
+          src: '/images/projects/kuro-reading.jpg',
+          caption: 'Reading practice: an N4 passage with furigana, and the read-aloud panel that scores your pronunciation',
+        },
+        {
+          src: '/images/projects/kuro-quiz.jpg',
+          caption: 'The comprehension quiz beside the passage: main idea, detail and nuance questions',
+        },
         {
           src: '/images/projects/kuro-features.jpg',
           caption: 'Each mistake explained in English with a follow-up chat, and voice speed and JLPT level settings',
