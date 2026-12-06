@@ -47,7 +47,7 @@ export default function Projects() {
                     filter === f ? 'bg-navy text-bg' : 'text-ink hover:bg-sky'
                   }`}
                 >
-                  {f} <span className="tabular-nums opacity-70">{COUNT[f]}</span>
+                  {f} <span className="tabular-nums opacity-70 max-[419px]:hidden">{COUNT[f]}</span>
                 </button>
               ))}
             </div>
