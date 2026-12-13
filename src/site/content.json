@@ -1,0 +1,899 @@
+{
+ "projects": [
+  {
+   "slug": "shp",
+   "name": "SHP",
+   "summary": "Science for Humanity Press is Telkom University's open-access publisher, with four research tracks: INSyP, ReCon, SciCon and ComPax. Each track had grown its own menus and filters, so readers got lost before they found a paper. As a UI/UX intern at COE Humic Engineering I designed one site for all four, with a catalogue filtered by track and subject, an ethics page split by role, and mobile screens handed to the WordPress engineers.",
+   "facts": [
+    {
+     "label": "Year",
+     "value": "2026"
+    },
+    {
+     "label": "Client",
+     "value": "COE Humic Engineering"
+    },
+    {
+     "label": "Services",
+     "value": "Web platform UI/UX design"
+    }
+   ],
+   "images": [
+    {
+     "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
+     "alt": "Science for Humanity Press: SHP home"
+    },
+    {
+     "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
+     "alt": "Science for Humanity Press: Journal catalogue with track filters"
+    },
+    {
+     "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
+     "alt": "Science for Humanity Press: Publishing ethics page"
+    },
+    {
+     "src": "/site/img/f1d75bae1ea52d9c89aa60f00be73379.jpg",
+     "alt": "Science for Humanity Press: Mobile and tablet screens"
+    }
+   ],
+   "next": "wepay",
+   "discipline": null,
+   "case": {
+    "lede": "Four research tracks, one search bar and a full set of publishing ethics, in a journal site that researchers can find their way around and WordPress engineers can build.",
+    "facts": [
+     {
+      "label": "Role",
+      "value": "UI/UX Designer Intern"
+     },
+     {
+      "label": "Year",
+      "value": "2026"
+     },
+     {
+      "label": "Tools",
+      "value": "Figma · WordPress"
+     },
+     {
+      "label": "Scope",
+      "value": "IA · Web · Mobile"
+     }
+    ],
+    "hero": {
+     "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
+     "alt": "Science for Humanity Press home page"
+    },
+    "problem": [
+     "COE Humic Engineering, a Telkom University research centre for health and well-being technology, launched SHP as an independent open-access publisher. It needed a site that looks credible and works on desktop, tablet and phone.",
+     "Journal portals bury readers in dense menus and uneven filters. SHP had to fit four tracks, multi-criteria search and the full COPE, WAME and ICMJE guidelines into one interface, and stay simple enough for WordPress engineers to build."
+    ],
+    "decisionsTitle": "Three decisions",
+    "decisions": [
+     {
+      "title": "One catalogue, split by research track",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Four tracks (INSyP, ReCon, SciCon, ComPax) each had their own way in, so a reader had to know the track before they could search."
+       },
+       {
+        "label": "What I decided",
+        "value": "Organise the catalogue by track, put one large search bar on top, and move Date, Article Type and Subject into a single filter modal."
+       },
+       {
+        "label": "The result",
+        "value": "A reader finds a journal by track, date or subject from one page."
+       }
+      ],
+      "image": {
+       "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
+       "alt": "SHP journal catalogue with track tabs and the filter modal"
+      }
+     },
+     {
+      "title": "Ethics you can scan, by role",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "The publishing ethics were long governance text that publishers, editors, reviewers and authors all had to dig through."
+       },
+       {
+        "label": "What I decided",
+        "value": "Break the page into duties by role, with a sticky On This Page menu, and call out COPE, WAME, ICMJE, CONSORT, PEMS and DORA where they apply."
+       },
+       {
+        "label": "The result",
+        "value": "Each person jumps straight to their own duties."
+       }
+      ],
+      "image": {
+       "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
+       "alt": "SHP Publishing Ethics page with sticky section menu"
+      }
+     },
+     {
+      "title": "Built for phones, handed off for WordPress",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Most readers arrive on a phone, and the site would be built by WordPress engineers, not from custom code."
+       },
+       {
+        "label": "What I decided",
+        "value": "Design mobile and tablet layouts with subject cards, a bottom tab bar (Home, Ethics, Journal, Profile) and touch-friendly filter drawers, then hand over reusable components."
+       },
+       {
+        "label": "The result",
+        "value": "Desktop and mobile behave the same way, and the engineers built from one component set."
+       }
+      ],
+      "image": {
+       "src": "/site/img/f1d75bae1ea52d9c89aa60f00be73379.jpg",
+       "alt": "SHP mobile screens: subjects, ethics and the filter drawer"
+      }
+     }
+    ],
+    "process": [
+     {
+      "image": {
+       "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
+       "alt": "SHP catalogue and filters"
+      },
+      "label": "Discover"
+     },
+     {
+      "image": {
+       "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
+       "alt": "SHP ethics page"
+      },
+      "label": "Read"
+     },
+     {
+      "image": {
+       "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
+       "alt": "Final SHP home page"
+      },
+      "label": "Final"
+     }
+    ],
+    "outcome": "COE Humic Engineering got one publishing site that works the same on desktop and mobile, where readers find a journal by track, date or subject.",
+    "metrics": [
+     {
+      "value": "4 tracks",
+      "label": "INSyP · ReCon · SciCon · ComPax"
+     },
+     {
+      "value": "Web + mobile",
+      "label": "One responsive component set"
+     }
+    ],
+    "reflection": "Redesign the UI to be more visually stunning, while also still prioritizing professionalism in a research environment,"
+   },
+   "cover": "/site/img/5e3e8586682346db20f64c6377704fb9.jpg",
+   "title": "Science for Humanity Press",
+   "kind": "Web platform",
+   "year": "2026"
+  },
+  {
+   "slug": "wepay",
+   "name": "WePay",
+   "summary": "Paying, splitting a bill and checking a balance usually means hopping between several bank apps. WePay puts personal banking in one dark-mode app: cards from Mandiri, BNI and BRI in one wallet, payments by QRIS scan or Tap N Go NFC, a radial split bill, BI-Fast and crypto transfers, and an AI summary of where the money went.",
+   "facts": [
+    {
+     "label": "Year",
+     "value": "2025"
+    },
+    {
+     "label": "Client",
+     "value": "Mobile fintech concept"
+    },
+    {
+     "label": "Services",
+     "value": "Mobile app UI/UX design"
+    }
+   ],
+   "images": [
+    {
+     "src": "/site/img/c595273249150558adf0fb18242fe56a.jpg",
+     "alt": "WePay: WePay overview"
+    },
+    {
+     "src": "/site/img/dd510f424601f071b2e0f99133c51135.jpg",
+     "alt": "WePay: Cards and QRIS"
+    },
+    {
+     "src": "/site/img/cbeb9750859d1f143728d244878f0239.jpg",
+     "alt": "WePay: Split bill and transfers"
+    },
+    {
+     "src": "/site/img/8e430c4ba0a0e391e021d1a793229b58.jpg",
+     "alt": "WePay: Onboarding and AI spending"
+    }
+   ],
+   "next": "interlect",
+   "discipline": null,
+   "case": {
+    "lede": "Cards from three banks, QRIS and NFC payments, split bills and an AI spending summary, in one dark-mode app where everyday payments take as few taps as possible.",
+    "facts": [
+     {
+      "label": "Role",
+      "value": "UI/UX Designer"
+     },
+     {
+      "label": "Year",
+      "value": "2025"
+     },
+     {
+      "label": "Tools",
+      "value": "Figma"
+     },
+     {
+      "label": "Scope",
+      "value": "Mobile · Flows · System"
+     }
+    ],
+    "hero": {
+     "src": "/site/img/c595273249150558adf0fb18242fe56a.jpg",
+     "alt": "WePay overview"
+    },
+    "problem": [
+     "People in Indonesia juggle separate bank apps, e-wallets and a calculator just to check a balance, pay with QRIS or split a dinner bill with friends.",
+     "Multi-bank cards, QRIS, NFC, bill splitting, BI-Fast and crypto transfers and AI analytics in one app can easily turn cluttered. It had to stay fast, high-contrast and secure."
+    ],
+    "decisionsTitle": "Three decisions",
+    "decisions": [
+     {
+      "title": "One wallet for every bank card",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Each bank lived in its own app, so paying meant first choosing which app to open."
+       },
+       {
+        "label": "What I decided",
+        "value": "A swipeable card deck on the home screen and a Manage Your Cards wallet for Mandiri, BNI and BRI, with the paying card picked right inside the transfer and QRIS flows."
+       },
+       {
+        "label": "The result",
+        "value": "Every card is one swipe away, wherever the payment starts."
+       }
+      ],
+      "image": {
+       "src": "/site/img/dd510f424601f071b2e0f99133c51135.jpg",
+       "alt": "WePay card wallet, QRIS scanner with card switcher and Tap N Go NFC"
+      }
+     },
+     {
+      "title": "QRIS in the middle, split bill one tap away",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Paying and splitting a bill were separate chores, and the maths happened in a calculator."
+       },
+       {
+        "label": "What I decided",
+        "value": "Put QRIS at the centre of the bottom bar, with one-tap switching between Scan QRIS, Tap N Go NFC and Split Bill. A radial split screen works out each friend’s share."
+       },
+       {
+        "label": "The result",
+        "value": "A group dinner is paid and split in one flow, with a detailed digital receipt."
+       }
+      ],
+      "image": {
+       "src": "/site/img/cbeb9750859d1f143728d244878f0239.jpg",
+       "alt": "WePay radial split bill, BI-Fast transfer and QRIS receipt"
+      }
+     },
+     {
+      "title": "Spending explained, account protected",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Users could see transactions but not where their money actually went."
+       },
+       {
+        "label": "What I decided",
+        "value": "Daily, weekly and monthly views where AI breaks spending into F&B, Transport and Bills and suggests savings, behind OTP verification and a 6-digit PIN."
+       },
+       {
+        "label": "The result",
+        "value": "Users read their spending in plain categories and know the account is locked."
+       }
+      ],
+      "image": {
+       "src": "/site/img/8e430c4ba0a0e391e021d1a793229b58.jpg",
+       "alt": "WePay onboarding and weekly AI spending analysis"
+      }
+     }
+    ],
+    "process": [
+     {
+      "image": {
+       "src": "/site/img/8e430c4ba0a0e391e021d1a793229b58.jpg",
+       "alt": "WePay onboarding screens"
+      },
+      "label": "Onboarding"
+     },
+     {
+      "image": {
+       "src": "/site/img/dd510f424601f071b2e0f99133c51135.jpg",
+       "alt": "WePay wallet and QRIS"
+      },
+      "label": "Pay"
+     },
+     {
+      "image": {
+       "src": "/site/img/cbeb9750859d1f143728d244878f0239.jpg",
+       "alt": "WePay split and transfer"
+      },
+      "label": "Split & transfer"
+     }
+    ],
+    "outcome": "A complete banking app design where QRIS payments, group bills and balances from several banks share one dark-and-lime visual style.",
+    "metrics": [
+     {
+      "value": "45+ screens",
+      "label": "End-to-end mobile flows"
+     },
+     {
+      "value": "3 modes",
+      "label": "QRIS · NFC · Split Bill"
+     }
+    ],
+    "reflection": "[YOUR REFLECTION: one honest line on what you would change next time.]"
+   },
+   "cover": "/site/img/09ef217e99bbe9c79bbed502c8a135ff.jpg",
+   "title": "WePay",
+   "kind": "Mobile app",
+   "year": "2025"
+  },
+  {
+   "slug": "interlect",
+   "name": "Interlect",
+   "summary": "Scholarship information is scattered across many sites, and comparing universities means juggling tabs. Interlect puts scholarship search across 30+ countries, a side-by-side university comparison, one-on-one sessions with education consultants by call, video or chat, and an AI assistant on one site, so students can decide before they apply.",
+   "facts": [
+    {
+     "label": "Year",
+     "value": "2025"
+    },
+    {
+     "label": "Client",
+     "value": "EdTech web platform"
+    },
+    {
+     "label": "Services",
+     "value": "Web platform UI/UX design"
+    }
+   ],
+   "images": [
+    {
+     "src": "/site/img/062bc2abb369cf03f065b5d883346283.jpg",
+     "alt": "Interlect: Interlect landing page"
+    },
+    {
+     "src": "/site/img/c78a4e7370129af00242f093c770b61f.jpg",
+     "alt": "Interlect: Scholarship search"
+    },
+    {
+     "src": "/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg",
+     "alt": "Interlect: University comparison"
+    },
+    {
+     "src": "/site/img/7d7a916bf28809fee3ffdba8e40678e3.jpg",
+     "alt": "Interlect: Consultants and AI assistant"
+    }
+   ],
+   "next": "ekihub",
+   "discipline": null,
+   "case": {
+    "lede": "Scholarship search across 30+ countries, a side-by-side university comparison and help from consultants or an AI, so students decide before they apply.",
+    "facts": [
+     {
+      "label": "Role",
+      "value": "UI/UX Designer"
+     },
+     {
+      "label": "Year",
+      "value": "2025"
+     },
+     {
+      "label": "Tools",
+      "value": "Figma"
+     },
+     {
+      "label": "Scope",
+      "value": "Web · Flows · AI chat"
+     }
+    ],
+    "hero": {
+     "src": "/site/img/062bc2abb369cf03f065b5d883346283.jpg",
+     "alt": "Interlect overview"
+    },
+    "problem": [
+     "Students planning to study abroad bounce between scattered university portals, scholarship spreadsheets and agencies to check requirements and funding.",
+     "Comparing universities means dense data: rankings, acceptance rates, GPA benchmarks, essays and fees. Students also want to talk to a person. The comparisons had to be easy to scan, with help one click away."
+    ],
+    "decisionsTitle": "Three decisions",
+    "decisions": [
+     {
+      "title": "Start from the country, not a form",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Search began with long forms, before students knew what was even possible."
+       },
+       {
+        "label": "What I decided",
+        "value": "A landing page that shows 200+ partner universities and 30+ countries, leading into a search where students pick a country by its flag."
+       },
+       {
+        "label": "The result",
+        "value": "Students see their options first, then narrow down."
+       }
+      ],
+      "image": {
+       "src": "/site/img/c78a4e7370129af00242f093c770b61f.jpg",
+       "alt": "Interlect scholarship search by country"
+      }
+     },
+     {
+      "title": "Three universities, one table",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Comparing schools meant juggling tabs and copying numbers by hand."
+       },
+       {
+        "label": "What I decided",
+        "value": "A three-column table grouping overview stats, academic information and admission requirements, row by row."
+       },
+       {
+        "label": "The result",
+        "value": "Differences in acceptance rate, GPA or fees are visible at a glance."
+       }
+      ],
+      "image": {
+       "src": "/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg",
+       "alt": "Interlect side-by-side university comparison"
+      }
+     },
+     {
+      "title": "A person or an AI, whenever needed",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Questions came up mid-research, but agencies were slow to reach."
+       },
+       {
+        "label": "What I decided",
+        "value": "A consultant directory reachable by chat, voice or video, plus a floating AI assistant for quick questions on programs and requirements."
+       },
+       {
+        "label": "The result",
+        "value": "Help is one click away from any page."
+       }
+      ],
+      "image": {
+       "src": "/site/img/7d7a916bf28809fee3ffdba8e40678e3.jpg",
+       "alt": "Interlect consultant directory and AI assistant"
+      }
+     }
+    ],
+    "process": [
+     {
+      "image": {
+       "src": "/site/img/062bc2abb369cf03f065b5d883346283.jpg",
+       "alt": "Interlect landing page"
+      },
+      "label": "Discover"
+     },
+     {
+      "image": {
+       "src": "/site/img/c78a4e7370129af00242f093c770b61f.jpg",
+       "alt": "Interlect search"
+      },
+      "label": "Search"
+     },
+     {
+      "image": {
+       "src": "/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg",
+       "alt": "Interlect compare"
+      },
+      "label": "Compare"
+     }
+    ],
+    "outcome": "A study-abroad site where students compare universities and scholarships side by side before they apply.",
+    "metrics": [
+     {
+      "value": "200+",
+      "label": "Partner universities"
+     },
+     {
+      "value": "3 flows",
+      "label": "Search · Compare · Consult"
+     }
+    ],
+    "reflection": "[YOUR REFLECTION: one honest line on what you would change next time.]"
+   },
+   "cover": "/site/img/b4620a530928ad20e4c163e61ca3f52e.jpg",
+   "title": "Interlect",
+   "kind": "Web platform",
+   "year": "2025"
+  },
+  {
+   "slug": "ekihub",
+   "name": "EkiHub",
+   "summary": "Big Japanese stations overwhelm first-time visitors. EkiHub plans a train trip around how calm it feels, not just how fast it is. It books the seat, counts down to boarding, walks you through the station step by step, and keeps IC cards and their balance in the same app, in Japanese or English.",
+   "facts": [
+    {
+     "label": "Year",
+     "value": "2026"
+    },
+    {
+     "label": "Client",
+     "value": "Mobile travel concept"
+    },
+    {
+     "label": "Services",
+     "value": "Mobile app UI/UX design"
+    }
+   ],
+   "images": [
+    {
+     "src": "/site/img/de2d927de9e3d6b60183c8a6169f86f9.jpg",
+     "alt": "EkiHub: EkiHub overview"
+    },
+    {
+     "src": "/site/img/f2d3a341536f7a4d7206bdd1e482af8e.jpg",
+     "alt": "EkiHub: Explore and routes"
+    },
+    {
+     "src": "/site/img/43e16883220063217ee19ce45edd2759.jpg",
+     "alt": "EkiHub: Seat booking"
+    },
+    {
+     "src": "/site/img/5e79901172322527ed94a5c79dacbd63.jpg",
+     "alt": "EkiHub: IC card wallet"
+    },
+    {
+     "src": "/site/img/471fe9302cf4b26e83b6f00c8f4d1bed.jpg",
+     "alt": "EkiHub: Help"
+    }
+   ],
+   "next": "chottobot",
+   "discipline": null,
+   "case": {
+    "lede": "A train app that plans a trip in Japan around how calm it feels, then walks you from the gate to the right car, in Japanese or English.",
+    "facts": [
+     {
+      "label": "Role",
+      "value": "UI/UX Designer"
+     },
+     {
+      "label": "Year",
+      "value": "2026"
+     },
+     {
+      "label": "Tools",
+      "value": "Figma · HTML/CSS/JS"
+     },
+     {
+      "label": "Scope",
+      "value": "Mobile · Wayfinding · JP/EN"
+     }
+    ],
+    "hero": {
+     "src": "/site/img/de2d927de9e3d6b60183c8a6169f86f9.jpg",
+     "alt": "EkiHub overview"
+    },
+    "problem": [
+     "Japan’s trains are fast and on time, but a first visit is stressful. Tokyo Station has dozens of exits, a transfer can leave six minutes, and route apps rank trips by speed alone.",
+     "Take a nervous traveller from “where do I want to go?” to sitting in the right seat, without walls of timetable data, and keep them informed when something changes. Every screen had to work in Japanese and English."
+    ],
+    "decisionsTitle": "Three decisions",
+    "decisions": [
+     {
+      "title": "Routes ranked by how easy they are",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Route apps sort by speed, so the fastest trip often hides a six-minute transfer."
+       },
+       {
+        "label": "What I decided",
+        "value": "Results open on an Easy filter beside Fastest, Cheapest, Less walking and Step-free, and the top trip says why it is easy. Tight changes are flagged in amber before booking."
+       },
+       {
+        "label": "The result",
+        "value": "Travellers pick a calm trip knowingly, then book the seat in the same flow."
+       }
+      ],
+      "image": {
+       "src": "/site/img/43e16883220063217ee19ce45edd2759.jpg",
+       "alt": "EkiHub booking review, confirmation and ticket"
+      }
+     },
+     {
+      "title": "From the gate to the right car",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Big stations lose visitors between the gate and the platform."
+       },
+       {
+        "label": "What I decided",
+        "value": "After booking, the trip becomes a timeline with a boarding countdown, and the station walk breaks into short steps: gates, signs, elevators and minutes."
+       },
+       {
+        "label": "The result",
+        "value": "Travellers always know the next step and how long it takes."
+       }
+      ],
+      "image": {
+       "src": "/site/img/f2d3a341536f7a4d7206bdd1e482af8e.jpg",
+       "alt": "EkiHub nearby places, spot page and station guide"
+      }
+     },
+     {
+      "title": "IC cards and help in one place",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Suica balances lived in another app, and help pages started from jargon."
+       },
+       {
+        "label": "What I decided",
+        "value": "A wallet for Suica, ICOCA and PASMO that reads the card and tops up in ¥1,000 steps, plus service updates that say first whether your own train is affected."
+       },
+       {
+        "label": "The result",
+        "value": "Balance, top-up and help sit next to the trip they belong to."
+       }
+      ],
+      "image": {
+       "src": "/site/img/5e79901172322527ed94a5c79dacbd63.jpg",
+       "alt": "EkiHub IC card wallet and top-up"
+      }
+     }
+    ],
+    "process": [
+     {
+      "image": {
+       "src": "/site/img/de2d927de9e3d6b60183c8a6169f86f9.jpg",
+       "alt": "EkiHub overview"
+      },
+      "label": "Plan"
+     },
+     {
+      "image": {
+       "src": "/site/img/43e16883220063217ee19ce45edd2759.jpg",
+       "alt": "EkiHub booking"
+      },
+      "label": "Book"
+     },
+     {
+      "image": {
+       "src": "/site/img/471fe9302cf4b26e83b6f00c8f4d1bed.jpg",
+       "alt": "EkiHub help and service updates"
+      },
+      "label": "Get help"
+     }
+    ],
+    "outcome": "A clickable prototype of a full Tokyo to Kyoto trip, where each screen answers the question a traveller has at that moment, in their own language.",
+    "metrics": [
+     {
+      "value": "17 screens",
+      "label": "End-to-end trip flow"
+     },
+     {
+      "value": "JP · EN",
+      "label": "Every screen in both languages"
+     }
+    ],
+    "reflection": "[YOUR REFLECTION: one honest line on what you would change next time.]"
+   },
+   "cover": "/site/img/d26450eeff8c48d8fdeac7703a5344d6.jpg",
+   "title": "EkiHub",
+   "kind": "Mobile app",
+   "year": "2026"
+  },
+  {
+   "slug": "chottobot",
+   "name": "ChottoBot",
+   "summary": "Study apps drill vocabulary but rarely let you answer out loud. ChottoBot is a voice tutor I built to practise Japanese: pick a JLPT level from N5 to N1 and a topic, then talk, read a passage aloud for a per-word score, or write down a character's line by ear. Every reply comes with furigana and a translation, and real mistakes get a short correction.",
+   "facts": [
+    {
+     "label": "Year",
+     "value": "2026"
+    },
+    {
+     "label": "Client",
+     "value": "Personal project"
+    },
+    {
+     "label": "Services",
+     "value": "Design and development"
+    }
+   ],
+   "images": [
+    {
+     "src": "/site/img/a63201e6c4c608a2420fbe4758295a00.jpg",
+     "alt": "ChottoBot: ChottoBot home"
+    },
+    {
+     "src": "/site/img/70137ad784453329392e4bff0e33aca2.jpg",
+     "alt": "ChottoBot: Voice tutor"
+    },
+    {
+     "src": "/site/img/ece95bf85bc55cee4fad5b164784b332.jpg",
+     "alt": "ChottoBot: Reading mode"
+    },
+    {
+     "src": "/site/img/39dce4893d77a7db69fe4ce2a17c2cab.jpg",
+     "alt": "ChottoBot: Listening mode"
+    },
+    {
+     "src": "/site/img/5fe2f3ff8b9f7cf339a538cad7dc7b83.jpg",
+     "alt": "ChottoBot: Quiz"
+    },
+    {
+     "src": "/site/img/35735a7e761a8f0316fc60084bd8b9e9.jpg",
+     "alt": "ChottoBot: Character voices"
+    },
+    {
+     "src": "/site/img/e4a6791c3b95d50675993aa5b7e2fa12.jpg",
+     "alt": "ChottoBot: Features"
+    }
+   ],
+   "next": "shp",
+   "discipline": null,
+   "case": {
+    "lede": "A voice tutor I built to practise Japanese out loud: talk, read a passage aloud or write down a character’s line, and hear straight away what came out wrong.",
+    "facts": [
+     {
+      "label": "Role",
+      "value": "Designer & developer"
+     },
+     {
+      "label": "Year",
+      "value": "2026"
+     },
+     {
+      "label": "Tools",
+      "value": "Next.js · Gemini · VOICEVOX"
+     },
+     {
+      "label": "Scope",
+      "value": "Voice · Reading · Listening"
+     }
+    ],
+    "hero": {
+     "src": "/site/img/a63201e6c4c608a2420fbe4758295a00.jpg",
+     "alt": "ChottoBot overview"
+    },
+    "problem": [
+     "I study Japanese on my own. Apps taught me to read and pick answers, but I had nobody to speak with, so I froze whenever I had to say a full sentence.",
+     "Most chat tutors stop the talk for a grammar lesson, or correct things that were already right. ChottoBot had to stay in Japanese, catch only the mistakes that matter, explain them in a line of English, and answer fast enough to feel like a conversation."
+    ],
+    "decisionsTitle": "Three decisions",
+    "decisions": [
+     {
+      "title": "A conversation that never stops for a lesson",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Tutors broke the flow with lectures and over-corrections."
+       },
+       {
+        "label": "What I decided",
+        "value": "Every reply carries the Japanese answer with furigana and an optional correction card: the natural version, romaji, a pitch tip and a short English reason."
+       },
+       {
+        "label": "The result",
+        "value": "The talk keeps going, and only real mistakes get flagged."
+       }
+      ],
+      "image": {
+       "src": "/site/img/70137ad784453329392e4bff0e33aca2.jpg",
+       "alt": "ChottoBot tutor screen with a furigana reply"
+      }
+     },
+     {
+      "title": "Reading aloud, scored word by word",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Reading practice never checked whether I actually said the words right."
+       },
+       {
+        "label": "What I decided",
+        "value": "A mode that writes a passage at your JLPT level, then marks each word you read aloud as clear, nearly or missed, followed by a short quiz."
+       },
+       {
+        "label": "The result",
+        "value": "I see exactly which words to practise again."
+       }
+      ],
+      "image": {
+       "src": "/site/img/ece95bf85bc55cee4fad5b164784b332.jpg",
+       "alt": "ChottoBot reading practice with the read-aloud panel"
+      }
+     },
+     {
+      "title": "Listening, scored sound by sound",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Real anime and drama speech is fast and casual, and textbooks never train it."
+       },
+       {
+        "label": "What I decided",
+        "value": "A character says one line in a matching voice, you write what you heard, and both are compared as hiragana so the score counts sounds, not spelling."
+       },
+       {
+        "label": "The result",
+        "value": "Each miss is labelled as a sound, verb, grammar, particle or word problem."
+       }
+      ],
+      "image": {
+       "src": "/site/img/39dce4893d77a7db69fe4ce2a17c2cab.jpg",
+       "alt": "ChottoBot listening practice with a scored line"
+      }
+     }
+    ],
+    "process": [
+     {
+      "image": {
+       "src": "/site/img/5fe2f3ff8b9f7cf339a538cad7dc7b83.jpg",
+       "alt": "ChottoBot comprehension quiz"
+      },
+      "label": "Quiz"
+     },
+     {
+      "image": {
+       "src": "/site/img/35735a7e761a8f0316fc60084bd8b9e9.jpg",
+       "alt": "ChottoBot voices"
+      },
+      "label": "Voices"
+     },
+     {
+      "image": {
+       "src": "/site/img/e4a6791c3b95d50675993aa5b7e2fa12.jpg",
+       "alt": "ChottoBot corrections and settings"
+      },
+      "label": "Corrections"
+     }
+    ],
+    "outcome": "I practise speaking and reading with it a few times a week: answering out loud, in Japanese, without stopping, and hearing straight away when a word came out wrong.",
+    "metrics": [
+     {
+      "value": "N5–N1",
+      "label": "Every JLPT level"
+     },
+     {
+      "value": "3 modes",
+      "label": "Talk · Read · Listen"
+     }
+    ],
+    "reflection": "[YOUR REFLECTION: one honest line on what you would change next time.]"
+   },
+   "cover": "/site/img/fc833384c16601e4b4713e3ad496c24f.jpg",
+   "title": "ChottoBot",
+   "kind": "Web app · Personal",
+   "year": "2026"
+  }
+ ],
+ "posters": [
+  {
+   "src": "/site/img/a317c12bfbceb42334b0e9446ee2fe08.jpg",
+   "alt": "State to Prodi event poster",
+   "title": "State to Prodi",
+   "year": "2025"
+  },
+  {
+   "src": "/site/img/ec81877cc96eda3f7de6feab89288b0b.jpg",
+   "alt": "Ngopser Panitia event poster",
+   "title": "Ngopser Panitia",
+   "year": "2025"
+  }
+ ]
+}

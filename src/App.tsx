@@ -8,7 +8,8 @@ import Projects from './pages/Projects';
 import Experience from './pages/Experience';
 import Education from './pages/Education';
 import NotFound from './pages/NotFound';
-import { SiteCase, SiteHome, SiteProject } from './site/SitePage';
+import SiteHome from './site/Home';
+import { SiteCase, SiteProject } from './site/Project';
 
 export default function App() {
   const { pathname, hash } = useLocation();
