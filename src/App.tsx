@@ -8,6 +8,7 @@ import Projects from './pages/Projects';
 import Experience from './pages/Experience';
 import Education from './pages/Education';
 import NotFound from './pages/NotFound';
+import { SiteCase, SiteHome, SiteProject } from './site/SitePage';
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -53,6 +54,18 @@ export default function App() {
     };
   }, [pathname]);
 
+  // The redesigned pages (home, project and case study pages) bring their own nav and footer.
+  const redesign = pathname === '/' || pathname.startsWith('/work/');
+  if (redesign) {
+    return (
+      <Routes>
+        <Route path="/" element={<SiteHome />} />
+        <Route path="/work/:slug" element={<SiteProject />} />
+        <Route path="/work/:slug/case-study" element={<SiteCase />} />
+      </Routes>
+    );
+  }
+
   return (
     <div className="contents">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">
@@ -61,7 +74,7 @@ export default function App() {
       <Navbar />
       <main key={pathname} id="main">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/classic" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/education" element={<Education />} />
