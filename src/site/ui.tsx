@@ -38,6 +38,44 @@ function useReveal(root: React.RefObject<HTMLElement>, key: string) {
   }, [root, key]);
 }
 
+/** Eased scroll to a page position: quick to start, gentle to land, longer for longer trips. */
+export function glideTo(top: number) {
+  const from = window.scrollY;
+  const to = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+  const dist = to - from;
+  if (Math.abs(dist) < 2) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, to); return; }
+  const dur = Math.min(1400, 600 + Math.abs(dist) * 0.18);
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const t0 = performance.now();
+  let stop = false;
+  const cancel = () => { stop = true; };
+  window.addEventListener('wheel', cancel, { once: true, passive: true });
+  window.addEventListener('touchstart', cancel, { once: true, passive: true });
+  const step = (now: number) => {
+    if (stop) return;
+    const t = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, from + dist * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+    else { window.removeEventListener('wheel', cancel); window.removeEventListener('touchstart', cancel); }
+  };
+  requestAnimationFrame(step);
+}
+
+/** Links to a section on the current page (#about, /#work, or / for the top) glide there instead of jumping. */
+function onPageLink(e: React.MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as HTMLElement).closest('a');
+  if (!a || a.target || a.hasAttribute('download')) return;
+  const url = new URL(a.href, window.location.href);
+  if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+  if (!url.hash) { e.preventDefault(); glideTo(0); return; }
+  const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+  if (!el) return;
+  e.preventDefault();
+  glideTo(el.getBoundingClientRect().top + window.scrollY);
+}
+
 export function Page({ id, children }: { id: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -49,11 +87,19 @@ export function Page({ id, children }: { id: string; children: ReactNode }) {
     document.head.appendChild(l);
   }, []);
   useEffect(() => {
+    // A reload always starts at the header: no browser scroll memory, no leftover #section.
+    window.history.scrollRestoration = 'manual';
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type === 'reload' && window.location.hash) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+  useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [id]);
   useReveal(ref, id);
   return (
-    <div ref={ref} className="ns">
+    <div ref={ref} className="ns" onClickCapture={onPageLink}>
       <Nav key={id} />
       {children}
     </div>

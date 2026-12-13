@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { about, CV, EMAIL, INSTAGRAM, LINKEDIN, passportArt, posters, projects, trips, visas } from './data';
-import { CopyIcon, CopyPill, Footer, Page } from './ui';
+import { CopyIcon, CopyPill, Footer, Page, glideTo } from './ui';
 import { WAVES } from './waves';
 
 const RING = ['shp', 'wepay', 'interlect', 'ekihub'].map((s) => projects.find((p) => p.slug === s)!);
@@ -213,7 +213,12 @@ export default function SiteHome() {
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
-    const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 60);
+    const t = window.setTimeout(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (el) glideTo(el.getBoundingClientRect().top + window.scrollY);
+      // Drop the #section from the address so a reload starts at the top again.
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }, 60);
     return () => window.clearTimeout(t);
   }, [hash]);
   return (
