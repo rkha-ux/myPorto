@@ -4,7 +4,7 @@ import { CV, EMAIL, INSTAGRAM, LINKEDIN, project, type Project } from './data';
 import './site.css';
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=Host+Grotesk:wght@400..800&family=Mochiy+Pop+One&display=swap';
+  'https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Archivo:wdth,wght@62..125,800..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=Host+Grotesk:wght@400..800&family=Mochiy+Pop+One&display=swap';
 
 /** Slow entrance: every block marked data-rv rises, fades and sharpens as it reaches the screen. */
 function useReveal(root: React.RefObject<HTMLElement>, key: string) {
