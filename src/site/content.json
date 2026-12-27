@@ -193,20 +193,48 @@
    ],
    "images": [
     {
-     "src": "/site/img/c595273249150558adf0fb18242fe56a.jpg",
-     "alt": "WePay: WePay overview"
+     "src": "/site/img/0bb6cd65fa6c9521ea1d89a87038ecba.jpg",
+     "alt": "WePay: Money, together: home, spending and wallet screens"
     },
     {
-     "src": "/site/img/dd510f424601f071b2e0f99133c51135.jpg",
-     "alt": "WePay: Cards and QRIS"
+     "src": "/site/img/90c8a25f501c281e1c3942e3030c21fc.jpg",
+     "alt": "WePay: Every flow, from sign up to receipt"
     },
     {
-     "src": "/site/img/cbeb9750859d1f143728d244878f0239.jpg",
-     "alt": "WePay: Split bill and transfers"
+     "src": "/site/img/969fcc4340fbb95be3c3198f7e625985.jpg",
+     "alt": "WePay: Card wallet and card details"
     },
     {
-     "src": "/site/img/8e430c4ba0a0e391e021d1a793229b58.jpg",
-     "alt": "WePay: Onboarding and AI spending"
+     "src": "/site/img/a2c7bbbed892ae10893fca5eede15e54.jpg",
+     "alt": "WePay: QRIS scanner with a sheet to scan, tap or split"
+    },
+    {
+     "src": "/site/img/7b81f1d4b4178880353646a3c022d48f.jpg",
+     "alt": "WePay: Four friends splitting one bill"
+    },
+    {
+     "src": "/site/img/4a658ed33faa9014b9337087b575d31b.jpg",
+     "alt": "WePay: Transfer screens showing amount, fee and total"
+    },
+    {
+     "src": "/site/img/26a762363173fdae58abe878430b5dd2.jpg",
+     "alt": "WePay: Daily, weekly and monthly spending explained by AI"
+    },
+    {
+     "src": "/site/img/29c84951fbb66bb089b425deba4bac6b.jpg",
+     "alt": "WePay: Payment receipt and transaction details"
+    },
+    {
+     "src": "/site/img/f0c50cf7e20a50c3d9ebef35dbfefdce.jpg",
+     "alt": "WePay: Setting and entering a six-digit PIN"
+    },
+    {
+     "src": "/site/img/d5de8f842b73870f131f2445c463d917.jpg",
+     "alt": "WePay: Four onboarding screens"
+    },
+    {
+     "src": "/site/img/895e5dbf57d0bff0cfc18ad82d049382.jpg",
+     "alt": "WePay: Adding a card from Mandiri, BNI or BRI"
     }
    ],
    "next": "interlect",
@@ -232,7 +260,7 @@
      }
     ],
     "hero": {
-     "src": "/site/img/c595273249150558adf0fb18242fe56a.jpg",
+     "src": "/site/img/0bb6cd65fa6c9521ea1d89a87038ecba.jpg",
      "alt": "WePay overview"
     },
     "problem": [
@@ -258,8 +286,8 @@
        }
       ],
       "image": {
-       "src": "/site/img/dd510f424601f071b2e0f99133c51135.jpg",
-       "alt": "WePay card wallet, QRIS scanner with card switcher and Tap N Go NFC"
+       "src": "/site/img/969fcc4340fbb95be3c3198f7e625985.jpg",
+       "alt": "WePay card wallet and card details"
       }
      },
      {
@@ -279,8 +307,8 @@
        }
       ],
       "image": {
-       "src": "/site/img/cbeb9750859d1f143728d244878f0239.jpg",
-       "alt": "WePay radial split bill, BI-Fast transfer and QRIS receipt"
+       "src": "/site/img/a2c7bbbed892ae10893fca5eede15e54.jpg",
+       "alt": "WePay QRIS scanner with a sheet to scan, tap or split"
       }
      },
      {
@@ -300,30 +328,30 @@
        }
       ],
       "image": {
-       "src": "/site/img/8e430c4ba0a0e391e021d1a793229b58.jpg",
-       "alt": "WePay onboarding and weekly AI spending analysis"
+       "src": "/site/img/26a762363173fdae58abe878430b5dd2.jpg",
+       "alt": "WePay daily, weekly and monthly AI spending analysis"
       }
      }
     ],
     "process": [
      {
       "image": {
-       "src": "/site/img/8e430c4ba0a0e391e021d1a793229b58.jpg",
+       "src": "/site/img/d5de8f842b73870f131f2445c463d917.jpg",
        "alt": "WePay onboarding screens"
       },
       "label": "Onboarding"
      },
      {
       "image": {
-       "src": "/site/img/dd510f424601f071b2e0f99133c51135.jpg",
-       "alt": "WePay wallet and QRIS"
+       "src": "/site/img/a2c7bbbed892ae10893fca5eede15e54.jpg",
+       "alt": "WePay QRIS payment"
       },
       "label": "Pay"
      },
      {
       "image": {
-       "src": "/site/img/cbeb9750859d1f143728d244878f0239.jpg",
-       "alt": "WePay split and transfer"
+       "src": "/site/img/7b81f1d4b4178880353646a3c022d48f.jpg",
+       "alt": "WePay split bill"
       },
       "label": "Split & transfer"
      }
@@ -341,7 +369,7 @@
     ],
     "reflection": "[YOUR REFLECTION: one honest line on what you would change next time.]"
    },
-   "cover": "/site/img/09ef217e99bbe9c79bbed502c8a135ff.jpg",
+   "cover": "/site/img/7b81f1d4b4178880353646a3c022d48f.jpg",
    "title": "WePay",
    "kind": "Mobile app",
    "year": "2025"
