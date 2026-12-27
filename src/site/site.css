@@ -270,6 +270,12 @@
   .ns .portrait { max-width: 420px; width: 100%; }
   .ns .edu-grid { grid-template-columns: 1fr; justify-items: center; }
   .ns .passport { width: min(300px, 80%); }
+  /* Stacked, the grid is very tall, so the upper stars use fixed offsets around the passport to stay clear of the heading. */
+  .ns .star.s1 { left: -12%; top: 24px; }
+  .ns .star.s4 { left: auto; right: -2%; top: -28px; }
+  .ns .star.s5 { left: auto; right: 22%; top: -40px; }
+  .ns .star.s3 { left: -4%; top: 310px; }
+  .ns .star.s6 { left: auto; right: -3%; top: 350px; }
   .ns .sheet { width: 100%; }
 }
 @media (max-width: 520px) {
@@ -309,6 +315,8 @@
 .ns .facts dt { font-size: 13px; color: var(--muted); }
 .ns .facts dd { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin-top: 4px; }
 .ns .pj-imgs { display: grid; gap: clamp(16px, 2vw, 24px); }
+/* Long sets: the first image runs full width, the rest sit two by two. */
+@media (min-width: 761px) { .ns .pj-imgs.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ns .pj-imgs.pairs > :first-child { grid-column: 1 / -1; } }
 .ns .shot.big { aspect-ratio: 16 / 9; }
 .ns .more { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding-block: var(--sec); }
 .ns .more h2 { font-family: 'Host Grotesk', sans-serif; font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.02em; }
@@ -372,7 +380,7 @@
 .ns .dec dt { font-size: 13px; font-weight: 600; color: var(--muted); }
 .ns .dec dd { margin-top: 2px; }
 .ns .process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
-.ns .process .shot { aspect-ratio: 4 / 3; }
+.ns .process .shot { aspect-ratio: 16 / 9; }
 .ns .process figcaption { margin-top: 12px; }
 .ns .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding-block: 8px; }
 .ns .m-v { display: block; font-family: 'Host Grotesk', sans-serif; font-size: clamp(26px, 2.6vw, 36px); font-weight: 600; letter-spacing: -0.02em; }

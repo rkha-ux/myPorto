@@ -22,7 +22,7 @@ export function SiteProject() {
             <div data-rv><Facts rows={p.facts} /></div>
           </div>
         </header>
-        <section className="wrap pj-imgs" aria-label="Project images">
+        <section className={`wrap pj-imgs${p.images.length > 8 ? ' pairs' : ''}`} aria-label="Project images">
           {p.images.map((im) => (
             <div key={im.src} className="shot big" data-rv>
               <img src={im.src} alt={im.alt} loading="lazy" />

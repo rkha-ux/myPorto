@@ -2,21 +2,21 @@
 
 **Case study · Web platform · 2025**
 
-Scholarship search across 30+ countries, a side-by-side university comparison and help from consultants or an AI, so students decide before they apply.
+University and scholarship search across 30+ countries, a side-by-side comparison and help from consultants or an AI, so students decide before they apply.
 
 | Role | Year | Tools | Scope |
 | --- | --- | --- | --- |
-| UI/UX Designer | 2025 | Figma | Web · Flows · AI chat |
+| UI/UX Designer | 2025 | Figma | Web · Mobile chat · AI chat |
 
-![Interlect overview](../public/site/img/062bc2abb369cf03f065b5d883346283.jpg)
+![Interlect overview](../public/site/img/a90802c964bd60f3dd0f7aef7cea35ca.jpg)
 
 ## Overview
 
 Scholarship information is scattered across many sites, and comparing universities means juggling tabs. Interlect puts four things on one site so students can decide before they apply:
 
-- scholarship search across 30+ countries;
+- university and scholarship search across 30+ countries;
 - a side-by-side university comparison;
-- one-on-one sessions with education consultants by call, video or chat;
+- chat with education consultants;
 - an AI assistant.
 
 - **Client:** EdTech web platform
@@ -26,43 +26,43 @@ Scholarship information is scattered across many sites, and comparing universiti
 
 Students planning to study abroad bounce between scattered university portals, scholarship spreadsheets and agencies to check requirements and funding.
 
-Comparing universities means dense data: rankings, acceptance rates, GPA benchmarks, essays and fees. Students also want to talk to a person. The comparisons had to be easy to scan, with help one click away.
+Comparing universities means dense data: rankings, acceptance rates, entry requirements, deadlines and fees. Students also want to talk to a person. The comparisons had to be easy to scan, with help one click away.
 
 ## Three decisions
 
-### 1. Start from the country, not a form
+### 1. Search first, with the facts on every card
 
 - **The problem:** Search began with long forms, before students knew what was even possible.
-- **What I decided:** A landing page that shows 200+ partner universities and 30+ countries, leading into a search where students pick a country by its flag.
-- **The result:** Students see their options first, then narrow down.
+- **What I decided:** One search bar for universities and one for scholarships. University cards show rank, tuition and entry requirements, and scholarships filter by what they cover, the country and who can apply.
+- **The result:** Students can rule options in or out before opening a page.
 
-![Interlect scholarship search by country](../public/site/img/c78a4e7370129af00242f093c770b61f.jpg)
+![Interlect scholarship search with filters](../public/site/img/88fd6044628969aa73a9c9961598bea7.jpg)
 
 ### 2. Three universities, one table
 
 - **The problem:** Comparing schools meant juggling tabs and copying numbers by hand.
-- **What I decided:** A three-column table grouping overview stats, academic information and admission requirements, row by row.
-- **The result:** Differences in acceptance rate, GPA or fees are visible at a glance.
+- **What I decided:** A three-column table for budget, rank, requirements and work rights, with a short “our take” on top that says which one fits best and why.
+- **The result:** Students see which university fits their budget at a glance.
 
-![Interlect side-by-side university comparison](../public/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg)
+![Interlect side-by-side university comparison](../public/site/img/076b5f1fb7125f612be5d504cbf729b0.jpg)
 
 ### 3. A person or an AI, whenever needed
 
 - **The problem:** Questions came up mid-research, but agencies were slow to reach.
-- **What I decided:** A consultant directory reachable by chat, voice or video, plus a floating AI assistant for quick questions on programs and requirements.
+- **What I decided:** A help panel on every page: ask the AI first, or go straight to a consultant. In the chat, students choose what the consultant can see, from grades to saved universities.
 - **The result:** Help is one click away from any page.
 
-![Interlect consultant directory and AI assistant](../public/site/img/7d7a916bf28809fee3ffdba8e40678e3.jpg)
+![Interlect help panel with AI assistant and consultants](../public/site/img/88e269607e9608c3f5f48a3582274f8c.jpg)
 
 ## Process
 
-1. **Discover:** the landing page shows partner universities and countries.
-2. **Search:** students pick a country and browse scholarships.
-3. **Compare:** up to three universities side by side.
+1. **Search:** students find universities and scholarships.
+2. **Compare:** up to three universities side by side.
+3. **Ask:** students chat with a consultant or the AI.
 
-| Discover | Search | Compare |
+| Search | Compare | Ask |
 | --- | --- | --- |
-| ![Landing page](../public/site/img/062bc2abb369cf03f065b5d883346283.jpg) | ![Search](../public/site/img/c78a4e7370129af00242f093c770b61f.jpg) | ![Compare](../public/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg) |
+| ![Search](../public/site/img/a75391516c04c536490c03440966765f.jpg) | ![Compare](../public/site/img/076b5f1fb7125f612be5d504cbf729b0.jpg) | ![Chat](../public/site/img/448c8c39966ea142b6bfb2dcee69a2d1.jpg) |
 
 ## Outcome
 
@@ -70,7 +70,7 @@ A study-abroad site where students compare universities and scholarships side by
 
 | 200+ | 3 flows |
 | --- | --- |
-| Partner universities | Search · Compare · Consult |
+| Partner universities | Search · Compare · Ask |
 
 ## Reflection
 

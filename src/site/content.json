@@ -349,7 +349,7 @@
   {
    "slug": "interlect",
    "name": "Interlect",
-   "summary": "Scholarship information is scattered across many sites, and comparing universities means juggling tabs. Interlect puts scholarship search across 30+ countries, a side-by-side university comparison, one-on-one sessions with education consultants by call, video or chat, and an AI assistant on one site, so students can decide before they apply.",
+   "summary": "Scholarship information is scattered across many sites, and comparing universities means juggling tabs. Interlect puts university and scholarship search across 30+ countries, a side-by-side comparison, chat with education consultants and an AI assistant on one site, so students can decide before they apply.",
    "facts": [
     {
      "label": "Year",
@@ -366,26 +366,54 @@
    ],
    "images": [
     {
-     "src": "/site/img/062bc2abb369cf03f065b5d883346283.jpg",
-     "alt": "Interlect: Interlect landing page"
+     "src": "/site/img/a90802c964bd60f3dd0f7aef7cea35ca.jpg",
+     "alt": "Interlect: Decide first: university search on a laptop and a consultant chat on a phone"
     },
     {
-     "src": "/site/img/c78a4e7370129af00242f093c770b61f.jpg",
-     "alt": "Interlect: Scholarship search"
+     "src": "/site/img/453659c9db954d78fb3d1580aa170d2a.jpg",
+     "alt": "Interlect: Landing page with destinations, tools, student stories and consultants"
     },
     {
-     "src": "/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg",
-     "alt": "Interlect: University comparison"
+     "src": "/site/img/a75391516c04c536490c03440966765f.jpg",
+     "alt": "Interlect: University search with rank, tuition and entry requirements on every card"
     },
     {
-     "src": "/site/img/7d7a916bf28809fee3ffdba8e40678e3.jpg",
-     "alt": "Interlect: Consultants and AI assistant"
+     "src": "/site/img/c1bb89acbe2c4b5df8ae75c3cba2b0e6.jpg",
+     "alt": "Interlect: University page with fees, faculties, reviews and location"
+    },
+    {
+     "src": "/site/img/076b5f1fb7125f612be5d504cbf729b0.jpg",
+     "alt": "Interlect: Three universities compared side by side in one table"
+    },
+    {
+     "src": "/site/img/88fd6044628969aa73a9c9961598bea7.jpg",
+     "alt": "Interlect: Scholarship search with filters, and a scholarship page"
+    },
+    {
+     "src": "/site/img/19c2b6959d11bde4371ad6d1e9d8fd29.jpg",
+     "alt": "Interlect: Consultant search and a consultant profile"
+    },
+    {
+     "src": "/site/img/448c8c39966ea142b6bfb2dcee69a2d1.jpg",
+     "alt": "Interlect: Chat seen from the student side and the consultant side"
+    },
+    {
+     "src": "/site/img/88e269607e9608c3f5f48a3582274f8c.jpg",
+     "alt": "Interlect: Help panel with an AI assistant and consultants"
+    },
+    {
+     "src": "/site/img/bed738dce7165fd5b656cf5c2bc477e2.jpg",
+     "alt": "Interlect: Student profile with documents and saved choices"
+    },
+    {
+     "src": "/site/img/92521327ebfdfe24ea4a2fc4aea401b2.jpg",
+     "alt": "Interlect: Sign up as a student or a consultant"
     }
    ],
    "next": "ekihub",
    "discipline": null,
    "case": {
-    "lede": "Scholarship search across 30+ countries, a side-by-side university comparison and help from consultants or an AI, so students decide before they apply.",
+    "lede": "University and scholarship search across 30+ countries, a side-by-side comparison and help from consultants or an AI, so students decide before they apply.",
     "facts": [
      {
       "label": "Role",
@@ -401,21 +429,21 @@
      },
      {
       "label": "Scope",
-      "value": "Web · Flows · AI chat"
+      "value": "Web · Mobile chat · AI chat"
      }
     ],
     "hero": {
-     "src": "/site/img/062bc2abb369cf03f065b5d883346283.jpg",
+     "src": "/site/img/a90802c964bd60f3dd0f7aef7cea35ca.jpg",
      "alt": "Interlect overview"
     },
     "problem": [
      "Students planning to study abroad bounce between scattered university portals, scholarship spreadsheets and agencies to check requirements and funding.",
-     "Comparing universities means dense data: rankings, acceptance rates, GPA benchmarks, essays and fees. Students also want to talk to a person. The comparisons had to be easy to scan, with help one click away."
+     "Comparing universities means dense data: rankings, acceptance rates, entry requirements, deadlines and fees. Students also want to talk to a person. The comparisons had to be easy to scan, with help one click away."
     ],
     "decisionsTitle": "Three decisions",
     "decisions": [
      {
-      "title": "Start from the country, not a form",
+      "title": "Search first, with the facts on every card",
       "rows": [
        {
         "label": "The problem",
@@ -423,16 +451,16 @@
        },
        {
         "label": "What I decided",
-        "value": "A landing page that shows 200+ partner universities and 30+ countries, leading into a search where students pick a country by its flag."
+        "value": "One search bar for universities and one for scholarships. University cards show rank, tuition and entry requirements, and scholarships filter by what they cover, the country and who can apply."
        },
        {
         "label": "The result",
-        "value": "Students see their options first, then narrow down."
+        "value": "Students can rule options in or out before opening a page."
        }
       ],
       "image": {
-       "src": "/site/img/c78a4e7370129af00242f093c770b61f.jpg",
-       "alt": "Interlect scholarship search by country"
+       "src": "/site/img/88fd6044628969aa73a9c9961598bea7.jpg",
+       "alt": "Interlect scholarship search with filters"
       }
      },
      {
@@ -444,15 +472,15 @@
        },
        {
         "label": "What I decided",
-        "value": "A three-column table grouping overview stats, academic information and admission requirements, row by row."
+        "value": "A three-column table for budget, rank, requirements and work rights, with a short “our take” on top that says which one fits best and why."
        },
        {
         "label": "The result",
-        "value": "Differences in acceptance rate, GPA or fees are visible at a glance."
+        "value": "Students see which university fits their budget at a glance."
        }
       ],
       "image": {
-       "src": "/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg",
+       "src": "/site/img/076b5f1fb7125f612be5d504cbf729b0.jpg",
        "alt": "Interlect side-by-side university comparison"
       }
      },
@@ -465,7 +493,7 @@
        },
        {
         "label": "What I decided",
-        "value": "A consultant directory reachable by chat, voice or video, plus a floating AI assistant for quick questions on programs and requirements."
+        "value": "A help panel on every page: ask the AI first, or go straight to a consultant. In the chat, students choose what the consultant can see, from grades to saved universities."
        },
        {
         "label": "The result",
@@ -473,32 +501,32 @@
        }
       ],
       "image": {
-       "src": "/site/img/7d7a916bf28809fee3ffdba8e40678e3.jpg",
-       "alt": "Interlect consultant directory and AI assistant"
+       "src": "/site/img/88e269607e9608c3f5f48a3582274f8c.jpg",
+       "alt": "Interlect help panel with AI assistant and consultants"
       }
      }
     ],
     "process": [
      {
       "image": {
-       "src": "/site/img/062bc2abb369cf03f065b5d883346283.jpg",
-       "alt": "Interlect landing page"
-      },
-      "label": "Discover"
-     },
-     {
-      "image": {
-       "src": "/site/img/c78a4e7370129af00242f093c770b61f.jpg",
-       "alt": "Interlect search"
+       "src": "/site/img/a75391516c04c536490c03440966765f.jpg",
+       "alt": "Interlect university search"
       },
       "label": "Search"
      },
      {
       "image": {
-       "src": "/site/img/241bedbb6345d85e865e7ba2ae3cafd6.jpg",
+       "src": "/site/img/076b5f1fb7125f612be5d504cbf729b0.jpg",
        "alt": "Interlect compare"
       },
       "label": "Compare"
+     },
+     {
+      "image": {
+       "src": "/site/img/448c8c39966ea142b6bfb2dcee69a2d1.jpg",
+       "alt": "Interlect chat between a student and a consultant"
+      },
+      "label": "Ask"
      }
     ],
     "outcome": "A study-abroad site where students compare universities and scholarships side by side before they apply.",
@@ -509,12 +537,12 @@
      },
      {
       "value": "3 flows",
-      "label": "Search · Compare · Consult"
+      "label": "Search · Compare · Ask"
      }
     ],
     "reflection": "[YOUR REFLECTION: one honest line on what you would change next time.]"
    },
-   "cover": "/site/img/b4620a530928ad20e4c163e61ca3f52e.jpg",
+   "cover": "/site/img/076b5f1fb7125f612be5d504cbf729b0.jpg",
    "title": "Interlect",
    "kind": "Web platform",
    "year": "2025"
