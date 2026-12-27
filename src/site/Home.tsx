@@ -1,19 +1,42 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { about, CV, EMAIL, INSTAGRAM, LINKEDIN, passportArt, posters, projects, trips, visas } from './data';
+import { about, CV, EMAIL, INSTAGRAM, LINKEDIN, posters, projects, trips } from './data';
 import { CopyIcon, CopyPill, Footer, Page, glideTo } from './ui';
+import passport from './passport.json';
 import { WAVES } from './waves';
 
-/** The RA mark from the favicon, drawn on the passport cover. */
-const RA = 'M108.5 40Q85 49 73 54Q61 59 58 59.5Q55 60 54 61Q53 62 66.5 63.5Q80 65 104 71Q128 77 131 74Q134 71 145.5 65Q157 59 157.5 58Q158 57 184 45.5Q210 34 232 27Q254 20 262.5 20Q271 20 270.5 24.5Q270 29 268 33Q266 37 265 37.5Q264 38 261 43.5Q258 49 254 53Q250 57 250 58Q250 59 235 74.5Q220 90 219 90Q218 90 212.5 95Q207 100 202 102Q197 104 198 105Q199 106 198.5 107.5Q198 109 174 118Q150 127 149 128Q148 129 145 129.5Q142 130 141 131Q140 132 126 136.5Q112 141 107.5 141.5Q103 142 102.5 139.5Q102 137 110 127.5Q118 118 120 114Q122 110 122 106.5Q122 103 120.5 101Q119 99 96 92Q73 85 56 77Q39 69 39 82.5Q39 96 35 109.5Q31 123 27.5 130Q24 137 19.5 142.5Q15 148 15 149Q15 150 10.5 154Q6 158 3.5 158.5Q1 159 1 155Q1 151 5.5 142Q10 133 14 122Q18 111 20.5 96.5Q23 82 22.5 74Q22 66 19.5 56.5Q17 47 14 40.5Q11 34 5.5 26Q0 18 0 16Q0 14 1.5 12.5Q3 11 7.5 9Q12 7 25 4.5Q38 2 51 1Q64 0 84 0Q104 0 126 2.5Q148 5 153.5 6.5Q159 8 163.5 11Q168 14 168 15Q168 16 166.5 16Q165 16 163 17.5Q161 19 159.5 19Q158 19 145 25Q132 31 108.5 40Z M20 26.5Q27 34 30 39Q33 44 35 51Q37 58 37.5 59Q38 60 39 60Q40 60 43 57Q46 54 53.5 49.5Q61 45 62 43.5Q63 42 71.5 36.5Q80 31 82.5 28Q85 25 86 25Q87 25 87 24Q87 23 88.5 22Q90 21 90 19Q90 17 88 16Q86 15 81.5 15Q77 15 45 17Q13 19 20 26.5Z M216 65Q220 61 226 54Q232 47 209.5 57Q187 67 171 72.5Q155 78 149 79Q143 80 143 81Q143 82 156 86Q169 90 181.5 96Q194 102 194 99.5Q194 97 196.5 92Q199 87 202.5 83Q206 79 207 76.5Q208 74 210 72.5Q212 71 212 70Q212 69 216 65Z';
-
-/** Photo stickers on the visa page, from the trip photos. */
+/** Photo stickers that appear beside the open passport, from the trip photos. */
 const STICKERS = [
   { key: 'kyoto', label: 'Kyoto', src: trips[0].src },
   { key: 'seoul', label: 'Seoul', src: trips[2].src },
   { key: 'jeju', label: 'Jeju', src: trips[3].src },
-  { key: 'snow', label: '雪の日', src: trips[1].src },
+  { key: 'snow', label: 'Amanohashidate', src: trips[1].src },
 ];
+
+/** Closed passport with the stamps around it; clicking opens it and the stamps land on the pages. */
+function Passport() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`ppx${open ? ' open' : ''}`}>
+      <span dangerouslySetInnerHTML={{ __html: passport.defs }} />
+      <div className="ppx-in">
+        {STICKERS.map((s) => (
+          <figure key={s.key} className={`psk psk-${s.key}`} aria-hidden="true"><img src={s.src} alt="" /><figcaption>{s.label}</figcaption></figure>
+        ))}
+        <button
+          type="button"
+          className="pbk"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-label={open ? 'Close the passport' : 'Open the passport'}
+          dangerouslySetInnerHTML={{ __html: passport.book }}
+        />
+        <div dangerouslySetInnerHTML={{ __html: passport.stamps }} />
+        <p className="pht" aria-hidden="true">{open ? 'Click the passport to close it' : 'Click the passport to open it'}</p>
+      </div>
+    </div>
+  );
+}
 
 const RING = ['shp', 'wepay', 'interlect', 'ekihub'].map((s) => projects.find((p) => p.slug === s)!);
 
@@ -187,31 +210,7 @@ function About() {
           <span className="star s6" aria-hidden="true" />
           <span className="star s7" aria-hidden="true" />
           <span className="star dk s8" aria-hidden="true" />
-          <div className="passport" data-rv>
-            <span className="pp-country"><em>Republic of</em><span>Product</span><span>Designer</span></span>
-            <svg className="pp-ra" viewBox="0 0 278 164" aria-hidden="true"><path d={RA} fill="currentColor" stroke="currentColor" strokeWidth=".75" strokeLinejoin="round" fillRule="evenodd" /></svg>
-            <span className="pp-title">PASSPORT</span>
-            <span className="pp-chip" dangerouslySetInnerHTML={{ __html: passportArt.chip }} />
-          </div>
-          <div className="sheet" data-rv>
-            <span className="sheet-h">VISAS</span>
-            {STICKERS.map((s) => (
-              <figure key={s.label} className={`ps ps-${s.key}`} aria-hidden="true"><img src={s.src} alt="" /><figcaption>{s.label}</figcaption></figure>
-            ))}
-            <div className="stamps">
-              {visas.map((v) => (
-                <div key={v.key} className={`stamp st-${v.key}`} data-rv>
-                  <span className="flag" dangerouslySetInnerHTML={{ __html: v.flag }} />
-                  <span className="st-mid">
-                    <span className="logo"><img src={v.logo} alt={`${v.name} logo`} /></span>
-                    <b>{v.name}</b>
-                    <span>{v.note}</span>
-                  </span>
-                  <small>{v.date}</small>
-                </div>
-              ))}
-            </div>
-          </div>
+          <div data-rv><Passport /></div>
         </div>
       </section>
 

@@ -1,5 +1,4 @@
 import content from './content.json';
-import art from './edu-svg.json';
 
 export type Img = { src: string; alt: string };
 export type Row = { label: string; value: string };
@@ -49,13 +48,6 @@ export const about = {
     "Informatics student in Telkom University's International Class, with study focus of designing products. I've studied in Seoul and Jeju, and Japan is where I keep going back.",
 };
 
-export const visas = [
-  { key: 'telkom', flag: art.flags[0], logo: img('be8e1eebe9a693775722dc0bff0c65ae', 'png'), name: 'Telkom University', note: 'Bandung', date: '2024 – 2028' },
-  { key: 'hanyang', flag: art.flags[1], logo: img('54ac17a5bb1b9868ef1458142a89b48a', 'png'), name: 'Hanyang University', note: 'Summer School', date: 'June 2026' },
-  { key: 'jeju', flag: art.flags[2], logo: img('2dab6d3b825a9cd63368196103e8eeca', 'png'), name: 'Jeju National Univ.', note: 'Summer School', date: 'July 2026' },
-  { key: 'kanazawa', flag: art.flags[3], logo: img('648384f6af2620390d1bb954f099152d', 'png'), name: 'Kanazawa University', note: 'Japan', date: 'Upcoming' },
-];
-export const passportArt = { globe: art.globe, chip: art.chip };
 
 export const trips = [
   { src: img('680c9194cd4c9f0cc16efecbda556acd'), alt: 'Fushimi Inari, Kyoto', place: 'Fushimi Inari', jp: '伏見稲荷' },
