@@ -89,7 +89,7 @@
   position: relative; z-index: 3; width: 100%; height: calc(260px * var(--rs)); margin: calc(-40px * var(--rs)) 0 calc(170px * var(--rs));
   perspective: calc(2600px * var(--rs)); perspective-origin: 50% 10%;
 }
-.ns .ring { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; animation: ns-spin 40s linear infinite; }
+.ns .ring { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; animation: ns-spin 40s linear infinite; box-shadow: none; /* Tailwind's own .ring class draws a white dot here */ }
 @keyframes ns-spin { from { transform: rotateX(-6deg) rotateY(0deg); } to { transform: rotateX(-6deg) rotateY(-360deg); } }
 .ns .ring:has(.c:hover), .ns .ring:has(.c:focus-visible) { animation-play-state: paused; }
 .ns .c {
