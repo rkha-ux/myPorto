@@ -1,9 +1,9 @@
 {
  "projects": [
   {
-   "slug": "shp",
-   "name": "SHP",
-   "summary": "Science for Humanity Press is Telkom University's open-access publisher, with four research tracks: INSyP, ReCon, SciCon and ComPax. Each track had grown its own menus and filters, so readers got lost before they found a paper. As a UI/UX intern at COE Humic Engineering I designed one site for all four, with a catalogue filtered by track and subject, an ethics page split by role, and mobile screens handed to the WordPress engineers.",
+   "slug": "sendkicks",
+   "name": "SendKicks",
+   "summary": "Say you want one specific shoe in one specific size. You have to search each shop’s site on its own, then guess whether the store near you has it. SendKicks is a website design that helps people in Indonesia find sneakers, apparel and accessories in their size, online or in a store nearby.",
    "facts": [
     {
      "label": "Year",
@@ -11,165 +11,282 @@
     },
     {
      "label": "Client",
-     "value": "COE Humic Engineering"
+     "value": "Sneaker search concept"
     },
     {
      "label": "Services",
-     "value": "Web platform UI/UX design"
+     "value": "Product and interface design"
     }
    ],
    "images": [
     {
-     "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
-     "alt": "Science for Humanity Press: SHP home"
+     "src": "/site/img/970f6309ff4a9591abf2c2be4daad468.jpg",
+     "alt": "SendKicks: Home page with the headline Find who has it"
     },
     {
-     "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
-     "alt": "Science for Humanity Press: Journal catalogue with track filters"
+     "src": "/site/img/8f442c35376735019084855c5b08081e.jpg",
+     "alt": "SendKicks: Search suggestions for brands, shoes, apparel and accessories while typing"
     },
     {
-     "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
-     "alt": "Science for Humanity Press: Publishing ethics page"
+     "src": "/site/img/6820de821d2a951ba819183f86fd043b.jpg",
+     "alt": "SendKicks: Sneakers, apparel and accessories pages, each with its own filters"
     },
     {
-     "src": "/site/img/f1d75bae1ea52d9c89aa60f00be73379.jpg",
-     "alt": "Science for Humanity Press: Mobile and tablet screens"
+     "src": "/site/img/40c5c9139056c1495a88dcf284b5575a.jpg",
+     "alt": "SendKicks: Shoe page with 18 angles, sizes and four places to buy"
+    },
+    {
+     "src": "/site/img/755f4d88544064f4dfafeb1ea7b5d994.jpg",
+     "alt": "SendKicks: Stores that have one size, on a list and a map, with two weeks of stock history"
+    },
+    {
+     "src": "/site/img/bfc5b0c41e4b1b45374352b8af34e9fb.jpg",
+     "alt": "SendKicks: Stores in Bandung beside a map"
+    },
+    {
+     "src": "/site/img/83eae0426f485291f737ab9053cfff02.jpg",
+     "alt": "SendKicks: Foot Locker store page with address, opening hours and trending items"
+    },
+    {
+     "src": "/site/img/e0f126771b83b10e990f4b3794991e42.jpg",
+     "alt": "SendKicks: Brand page openings for Nike, Vans, Adidas and others"
+    },
+    {
+     "src": "/site/img/adf33a3c6fdba226bbaf40cb9579e03b.jpg",
+     "alt": "SendKicks: Local brands Compass, Ventela, Erigo and Screamous on the home page"
+    },
+    {
+     "src": "/site/img/67897591f21d7d00aba69d3dc07ec0f1.jpg",
+     "alt": "SendKicks: Saved sneakers, apparel and accessories in separate lists"
+    },
+    {
+     "src": "/site/img/2eb2a5c9e98eebc99dfd4c8a5d021511.jpg",
+     "alt": "SendKicks: The main pages of the site side by side"
+    },
+    {
+     "src": "/site/img/0c599ef00c97e00a22f7f3c1a7c4ff75.jpg",
+     "alt": "SendKicks: Logo, colors, typefaces and buttons"
     }
    ],
    "next": "wepay",
    "discipline": null,
+   "credits": "Store photo by Mike Mozart, CC BY 2.0, cropped and darkened. Map data © OpenStreetMap contributors. Product photos, brand names and logos belong to their owners. SendKicks is not connected to the brands or stores shown.",
    "case": {
-    "lede": "Four research tracks, one search bar and a full set of publishing ethics, in a journal site that researchers can find their way around and WordPress engineers can build.",
+    "lede": "A website design that helps people in Indonesia find sneakers, apparel and accessories in their size, online or in a store nearby.",
     "facts": [
      {
       "label": "Role",
-      "value": "UI/UX Designer Intern"
+      "value": "Product and interface design"
      },
      {
-      "label": "Year",
-      "value": "2026"
+      "label": "When",
+      "value": "December 2026"
      },
      {
       "label": "Tools",
-      "value": "Figma · WordPress"
+      "value": "Figma"
      },
      {
       "label": "Scope",
-      "value": "IA · Web · Mobile"
+      "value": "Clickable desktop prototype"
      }
     ],
     "hero": {
-     "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
-     "alt": "Science for Humanity Press home page"
+     "src": "/site/img/970f6309ff4a9591abf2c2be4daad468.jpg",
+     "alt": "SendKicks overview"
     },
     "problem": [
-     "COE Humic Engineering, a Telkom University research centre for health and well-being technology, launched SHP as an independent open-access publisher. It needed a site that looks credible and works on desktop, tablet and phone.",
-     "Journal portals bury readers in dense menus and uneven filters. SHP had to fit four tracks, multi-criteria search and the full COPE, WAME and ICMJE guidelines into one interface, and stay simple enough for WordPress engineers to build."
+     "I checked the sites of sellers in Indonesia before designing anything. Foot Locker’s product page showed the price and online stock, but not which store had the shoe. Kick Avenue sells resale pairs, so its prices can’t be compared directly with a normal shop. I found no public source for stock in individual stores.",
+     "That last point shaped the whole project. A site that promises to tell you where a shoe is has to be careful about what it really knows. SendKicks never sells anything itself: it always sends you to a store or to the seller’s own site."
     ],
-    "decisionsTitle": "Three decisions",
+    "decisionsTitle": "The main decisions",
     "decisions": [
      {
-      "title": "One catalogue, split by research track",
+      "title": "Say how sure we are about stock",
       "rows": [
        {
         "label": "The problem",
-        "value": "Four tracks (INSyP, ReCon, SciCon, ComPax) each had their own way in, so a reader had to know the track before they could search."
+        "value": "It would have been easy to put “In stock” beside every store. But one wasted trip would cost more trust than an honest “we’re not sure”."
        },
        {
         "label": "What I decided",
-        "value": "Organise the catalogue by track, put one large search bar on top, and move Date, Article Type and Subject into a single filter modal."
+        "value": "Every result carries one of four labels: Confirmed by store, Available online, Message to check, or Sold out. Each one also says when it was last checked."
        },
        {
         "label": "The result",
-        "value": "A reader finds a journal by track, date or subject from one page."
+        "value": "For the closest store, you can also see the last 14 days for your size. The labels use words and icons, so nobody has to rely on color to read them."
        }
       ],
       "image": {
-       "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
-       "alt": "SHP journal catalogue with track tabs and the filter modal"
+       "src": "/site/img/755f4d88544064f4dfafeb1ea7b5d994.jpg",
+       "alt": "SendKicks stores with stock labels, a map and stock history"
       }
      },
      {
-      "title": "Ethics you can scan, by role",
+      "title": "Let people message the store",
       "rows": [
        {
         "label": "The problem",
-        "value": "The publishing ethics were long governance text that publishers, editors, reviewers and authors all had to dig through."
+        "value": "My first version said “Call to check”, which asks a lot of the shopper."
        },
        {
         "label": "What I decided",
-        "value": "Break the page into duties by role, with a sticky On This Page menu, and call out COPE, WAME, ICMJE, CONSORT, PEMS and DORA where they apply."
+        "value": "I changed it to messaging. The button opens the seller’s WhatsApp with the shoe, size and store already written."
        },
        {
         "label": "The result",
-        "value": "Each person jumps straight to their own duties."
+        "value": "There is only one thing left to do: press send."
        }
       ],
       "image": {
-       "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
-       "alt": "SHP Publishing Ethics page with sticky section menu"
+       "src": "/site/img/83eae0426f485291f737ab9053cfff02.jpg",
+       "alt": "SendKicks store page with a WhatsApp link"
       }
      },
      {
-      "title": "Built for phones, handed off for WordPress",
+      "title": "Put every way to buy beside the size",
       "rows": [
        {
         "label": "The problem",
-        "value": "Most readers arrive on a phone, and the site would be built by WordPress engineers, not from custom code."
+        "value": "The shoe page began with only one seller."
        },
        {
         "label": "What I decided",
-        "value": "Design mobile and tablet layouts with subject cards, a bottom tab bar (Home, Ethics, Journal, Profile) and touch-friendly filter drawers, then hand over reusable components."
+        "value": "You pick a size and choose between four online sellers, with the cheapest listed first and resale clearly marked. You can also turn the shoe through 18 angles."
        },
        {
         "label": "The result",
-        "value": "Desktop and mobile behave the same way, and the engineers built from one component set."
+        "value": "The main button always names the seller you picked."
        }
       ],
       "image": {
-       "src": "/site/img/f1d75bae1ea52d9c89aa60f00be73379.jpg",
-       "alt": "SHP mobile screens: subjects, ethics and the filter drawer"
+       "src": "/site/img/40c5c9139056c1495a88dcf284b5575a.jpg",
+       "alt": "SendKicks shoe page with sizes and sellers"
+      }
+     },
+     {
+      "title": "Start with search",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Most people arrive knowing what they want."
+       },
+       {
+        "label": "What I decided",
+        "value": "Search is the main action on the home page. The orange button opens into a search field, and brands, shoes, apparel and accessories appear while you type."
+       },
+       {
+        "label": "The result",
+        "value": "Sneakers, apparel and accessories also have their own pages, each with its own search and filters."
+       }
+      ],
+      "image": {
+       "src": "/site/img/8f442c35376735019084855c5b08081e.jpg",
+       "alt": "SendKicks home page search with suggestions"
+      }
+     },
+     {
+      "title": "Make stores easy to visit",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Numbered pins on a map make you match each one to a list."
+       },
+       {
+        "label": "What I decided",
+        "value": "The Stores page opens on your city and lists the closest stores beside a map. Each pin uses the store’s logo."
+       },
+       {
+        "label": "The result",
+        "value": "Every store also has its own page, with its address, opening hours, what is trending there and what is in stock."
+       }
+      ],
+      "image": {
+       "src": "/site/img/bfc5b0c41e4b1b45374352b8af34e9fb.jpg",
+       "alt": "SendKicks stores in Bandung on a map"
+      }
+     },
+     {
+      "title": "Give local brands real space",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Some shoppers want to buy from Indonesian brands."
+       },
+       {
+        "label": "What I decided",
+        "value": "Compass, Ventela, Erigo and Screamous have their own section on the home page."
+       },
+       {
+        "label": "The result",
+        "value": "On the Brands page, local brands come before the worldwide ones."
+       }
+      ],
+      "image": {
+       "src": "/site/img/adf33a3c6fdba226bbaf40cb9579e03b.jpg",
+       "alt": "SendKicks local brands section"
+      }
+     },
+     {
+      "title": "Let each big brand feel like itself",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Every brand has its own character, but people shouldn’t have to learn a new layout for each one."
+       },
+       {
+        "label": "What I decided",
+        "value": "Seven brand pages open with their own short animation. The Nike swoosh draws itself, the Adidas stripes shoot up one by one, and the Vans logo rolls in, flips and lands."
+       },
+       {
+        "label": "The result",
+        "value": "The rest of each page stays the same."
+       }
+      ],
+      "image": {
+       "src": "/site/img/e0f126771b83b10e990f4b3794991e42.jpg",
+       "alt": "SendKicks brand page openings"
       }
      }
     ],
     "process": [
      {
       "image": {
-       "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
-       "alt": "SHP catalogue and filters"
+       "src": "/site/img/970f6309ff4a9591abf2c2be4daad468.jpg",
+       "alt": "SendKicks home page with large product photos"
       },
-      "label": "Discover"
+      "label": "Real photos instead of drawn shapes"
      },
      {
       "image": {
-       "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
-       "alt": "SHP ethics page"
+       "src": "/site/img/67897591f21d7d00aba69d3dc07ec0f1.jpg",
+       "alt": "SendKicks product cards"
       },
-      "label": "Read"
+      "label": "Calmer movement on product cards"
      },
      {
       "image": {
-       "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
-       "alt": "Final SHP home page"
+       "src": "/site/img/0c599ef00c97e00a22f7f3c1a7c4ff75.jpg",
+       "alt": "SendKicks buttons, colors and type"
       },
-      "label": "Final"
+      "label": "Simpler buttons without outlines"
      }
     ],
-    "outcome": "COE Humic Engineering got one publishing site that works the same on desktop and mobile, where readers find a journal by track, date or subject.",
+    "outcome": "A desktop prototype that covers the home page, search, three shopping categories, seven brand pages, stores, one full shoe page and saved items. It uses sample stock and prices, and nobody outside the project has tested it yet.",
     "metrics": [
      {
-      "value": "4 tracks",
-      "label": "INSyP · ReCon · SciCon · ComPax"
+      "value": "4 labels",
+      "label": "To say how sure the stock is"
      },
      {
-      "value": "Web + mobile",
-      "label": "One responsive component set"
+      "value": "7 brands",
+      "label": "Pages with their own opening"
      }
     ],
-    "reflection": "Redesign the UI to be more visually stunning, while also still prioritizing professionalism in a research environment,"
+    "reflection": "I have not interviewed shoppers yet. Next, I would test it with about five people who buy sneakers, design the mobile version, and talk to sellers about sharing stock for each store. The idea depends on it."
    },
-   "cover": "/site/img/5e3e8586682346db20f64c6377704fb9.jpg",
-   "title": "Science for Humanity Press",
+   "cover": "/site/img/6820de821d2a951ba819183f86fd043b.jpg",
+   "title": "SendKicks",
    "kind": "Web platform",
    "year": "2026"
   },
@@ -935,6 +1052,179 @@
    "cover": "/site/img/fc833384c16601e4b4713e3ad496c24f.jpg",
    "title": "ChottoBot",
    "kind": "Web app · Personal",
+   "year": "2026"
+  },
+  {
+   "slug": "shp",
+   "name": "SHP",
+   "summary": "Science for Humanity Press is Telkom University's open-access publisher, with four research tracks: INSyP, ReCon, SciCon and ComPax. Each track had grown its own menus and filters, so readers got lost before they found a paper. As a UI/UX intern at COE Humic Engineering I designed one site for all four, with a catalogue filtered by track and subject, an ethics page split by role, and mobile screens handed to the WordPress engineers.",
+   "facts": [
+    {
+     "label": "Year",
+     "value": "2026"
+    },
+    {
+     "label": "Client",
+     "value": "COE Humic Engineering"
+    },
+    {
+     "label": "Services",
+     "value": "Web platform UI/UX design"
+    }
+   ],
+   "images": [
+    {
+     "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
+     "alt": "Science for Humanity Press: SHP home"
+    },
+    {
+     "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
+     "alt": "Science for Humanity Press: Journal catalogue with track filters"
+    },
+    {
+     "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
+     "alt": "Science for Humanity Press: Publishing ethics page"
+    },
+    {
+     "src": "/site/img/f1d75bae1ea52d9c89aa60f00be73379.jpg",
+     "alt": "Science for Humanity Press: Mobile and tablet screens"
+    }
+   ],
+   "next": "sendkicks",
+   "discipline": null,
+   "case": {
+    "lede": "Four research tracks, one search bar and a full set of publishing ethics, in a journal site that researchers can find their way around and WordPress engineers can build.",
+    "facts": [
+     {
+      "label": "Role",
+      "value": "UI/UX Designer Intern"
+     },
+     {
+      "label": "Year",
+      "value": "2026"
+     },
+     {
+      "label": "Tools",
+      "value": "Figma · WordPress"
+     },
+     {
+      "label": "Scope",
+      "value": "IA · Web · Mobile"
+     }
+    ],
+    "hero": {
+     "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
+     "alt": "Science for Humanity Press home page"
+    },
+    "problem": [
+     "COE Humic Engineering, a Telkom University research centre for health and well-being technology, launched SHP as an independent open-access publisher. It needed a site that looks credible and works on desktop, tablet and phone.",
+     "Journal portals bury readers in dense menus and uneven filters. SHP had to fit four tracks, multi-criteria search and the full COPE, WAME and ICMJE guidelines into one interface, and stay simple enough for WordPress engineers to build."
+    ],
+    "decisionsTitle": "Three decisions",
+    "decisions": [
+     {
+      "title": "One catalogue, split by research track",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Four tracks (INSyP, ReCon, SciCon, ComPax) each had their own way in, so a reader had to know the track before they could search."
+       },
+       {
+        "label": "What I decided",
+        "value": "Organise the catalogue by track, put one large search bar on top, and move Date, Article Type and Subject into a single filter modal."
+       },
+       {
+        "label": "The result",
+        "value": "A reader finds a journal by track, date or subject from one page."
+       }
+      ],
+      "image": {
+       "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
+       "alt": "SHP journal catalogue with track tabs and the filter modal"
+      }
+     },
+     {
+      "title": "Ethics you can scan, by role",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "The publishing ethics were long governance text that publishers, editors, reviewers and authors all had to dig through."
+       },
+       {
+        "label": "What I decided",
+        "value": "Break the page into duties by role, with a sticky On This Page menu, and call out COPE, WAME, ICMJE, CONSORT, PEMS and DORA where they apply."
+       },
+       {
+        "label": "The result",
+        "value": "Each person jumps straight to their own duties."
+       }
+      ],
+      "image": {
+       "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
+       "alt": "SHP Publishing Ethics page with sticky section menu"
+      }
+     },
+     {
+      "title": "Built for phones, handed off for WordPress",
+      "rows": [
+       {
+        "label": "The problem",
+        "value": "Most readers arrive on a phone, and the site would be built by WordPress engineers, not from custom code."
+       },
+       {
+        "label": "What I decided",
+        "value": "Design mobile and tablet layouts with subject cards, a bottom tab bar (Home, Ethics, Journal, Profile) and touch-friendly filter drawers, then hand over reusable components."
+       },
+       {
+        "label": "The result",
+        "value": "Desktop and mobile behave the same way, and the engineers built from one component set."
+       }
+      ],
+      "image": {
+       "src": "/site/img/f1d75bae1ea52d9c89aa60f00be73379.jpg",
+       "alt": "SHP mobile screens: subjects, ethics and the filter drawer"
+      }
+     }
+    ],
+    "process": [
+     {
+      "image": {
+       "src": "/site/img/50f573a2b54273c0685c684ffa602988.jpg",
+       "alt": "SHP catalogue and filters"
+      },
+      "label": "Discover"
+     },
+     {
+      "image": {
+       "src": "/site/img/7b3e050ad21e8dd6f0a470d8849a91e9.jpg",
+       "alt": "SHP ethics page"
+      },
+      "label": "Read"
+     },
+     {
+      "image": {
+       "src": "/site/img/b571ff017d2761438608cc2560d22bcf.jpg",
+       "alt": "Final SHP home page"
+      },
+      "label": "Final"
+     }
+    ],
+    "outcome": "COE Humic Engineering got one publishing site that works the same on desktop and mobile, where readers find a journal by track, date or subject.",
+    "metrics": [
+     {
+      "value": "4 tracks",
+      "label": "INSyP · ReCon · SciCon · ComPax"
+     },
+     {
+      "value": "Web + mobile",
+      "label": "One responsive component set"
+     }
+    ],
+    "reflection": "Redesign the UI to be more visually stunning, while also still prioritizing professionalism in a research environment,"
+   },
+   "cover": "/site/img/5e3e8586682346db20f64c6377704fb9.jpg",
+   "title": "Science for Humanity Press",
+   "kind": "Web platform",
    "year": "2026"
   }
  ],

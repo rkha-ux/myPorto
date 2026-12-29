@@ -334,7 +334,9 @@
 .ns .facts dd { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin-top: 4px; }
 .ns .pj-imgs { display: grid; gap: clamp(16px, 2vw, 24px); }
 /* Long sets: the first image runs full width, the rest sit two by two. */
-@media (min-width: 761px) { .ns .pj-imgs.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ns .pj-imgs.pairs > :first-child { grid-column: 1 / -1; } }
+@media (min-width: 761px) { .ns .pj-imgs.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ns .pj-imgs.pairs > :first-child, .ns .pj-imgs.pairs > :last-child:nth-child(even) { grid-column: 1 / -1; } }
+.ns .credits { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.ns .wrap.credits { padding-top: 20px; }
 .ns .shot.big { aspect-ratio: 16 / 9; }
 .ns .more { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding-block: var(--sec); }
 .ns .more h2 { font-family: 'Host Grotesk', sans-serif; font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.02em; }

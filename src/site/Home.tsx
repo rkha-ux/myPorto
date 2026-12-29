@@ -38,7 +38,7 @@ function Passport() {
   );
 }
 
-const RING = ['shp', 'wepay', 'interlect', 'ekihub'].map((s) => projects.find((p) => p.slug === s)!);
+const RING = ['sendkicks', 'wepay', 'interlect', 'ekihub', 'shp'].map((s) => projects.find((p) => p.slug === s)!);
 
 function Hero() {
   // From 900px up the hero is the canvas poster (1440 x 1100) scaled to the window width;
@@ -56,8 +56,8 @@ function Hero() {
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
   }, []);
-  // 16 cards around the ring: the four projects, repeated.
-  const cards = Array.from({ length: 16 }, (_, i) => ({ p: RING[i % 4], a: i * 22.5, live: i < 4 }));
+  // 15 cards around the ring: the five projects, repeated.
+  const cards = Array.from({ length: 15 }, (_, i) => ({ p: RING[i % RING.length], a: i * 24, live: i < RING.length }));
   return (
     <header className="hero" ref={ref}>
 

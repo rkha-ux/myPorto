@@ -29,6 +29,7 @@ export function SiteProject() {
             </div>
           ))}
         </section>
+        {p.credits && <p className="wrap credits" data-rv>{p.credits}</p>}
         <section className="wrap more" aria-labelledby="more-h">
           <h2 id="more-h" data-rv>Looking for more details?</h2>
           <Link className="pill" to={`/work/${p.slug}/case-study`} data-rv>Read case study</Link>
@@ -130,6 +131,7 @@ export function SiteCase() {
               </div>
             )}
             <div data-rv><Link className="pill" to={`/work/${p.slug}`}>Back to project</Link></div>
+            {p.credits && <p className="credits" data-rv>{p.credits}</p>}
           </div>
         </section>
         <NextProject current={p} />

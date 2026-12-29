@@ -27,6 +27,8 @@ export type Project = {
   facts: Row[];
   images: Img[];
   next: string;
+  /** Photo and map credits, shown under the images. */
+  credits?: string;
   case: CaseStudy;
 };
 
