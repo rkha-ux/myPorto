@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { about, CV, EMAIL, INSTAGRAM, LINKEDIN, posters, projects, trips } from './data';
 import { CopyIcon, CopyPill, Footer, Page, glideTo } from './ui';
+import { Orbit } from './Orbit';
 import passport from './passport.json';
 import { WAVES } from './waves';
 
@@ -38,8 +39,6 @@ function Passport() {
   );
 }
 
-const RING = ['sendkicks', 'wepay', 'interlect', 'ekihub', 'shp'].map((s) => projects.find((p) => p.slug === s)!);
-
 function Hero() {
   // From 900px up the hero is the canvas poster (1440 x 1100) scaled to the window width;
   // below that it becomes a stacked phone layout with a smaller ring.
@@ -50,14 +49,12 @@ function Hero() {
       const el = ref.current;
       if (!el) return;
       el.style.setProperty('--s', (w / 1440).toFixed(4));
-      el.style.setProperty('--rs', w >= 900 ? '1' : Math.max(0.42, Math.min(0.66, w / 1440 * 1.2)).toFixed(3));
+      el.style.setProperty('--rs', w >= 900 ? '1' : Math.max(0.55, Math.min(0.82, w / 640)).toFixed(3));
     };
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
   }, []);
-  // 15 cards around the ring: the five projects, repeated.
-  const cards = Array.from({ length: 15 }, (_, i) => ({ p: RING[i % RING.length], a: i * 24, live: i < RING.length }));
   return (
     <header className="hero" ref={ref}>
 
@@ -66,26 +63,10 @@ function Hero() {
         <p className="hero-hi" data-rv>こんにちは</p>
         <h1 className="hero-h">
           <span className="hero-product" data-rv>PRODUCT</span>
-          <span className="hero-designer" data-rv>Designer</span>
+          <span className="hero-designer" data-rv>Designer<span className="hero-ink" aria-hidden="true">Designer</span></span>
         </h1>
       </div>
-      <div className="stage" aria-label="Featured projects">
-        <div className="ring">
-          {cards.map(({ p, a, live }) => (
-            <Link
-              key={a}
-              className={`c ${p.kind.startsWith('Mobile') ? 'app' : 'web'}`}
-              style={{ '--a': `${a}deg` } as React.CSSProperties}
-              to={`/work/${p.slug}`}
-              aria-label={live ? p.title : undefined}
-              aria-hidden={live ? undefined : true}
-              tabIndex={live ? undefined : -1}
-            >
-              <img src={p.cover} alt="" />
-            </Link>
-          ))}
-        </div>
-      </div>
+      <Orbit />
       <div className="hero-foot">
         <p className="hero-line" data-rv>Creating visually stunning designs with taste and passion.</p>
         <div className="hero-cta" data-rv>

@@ -228,7 +228,7 @@ export function NextProject({ current }: { current: Project }) {
   if (!next) return null;
   return (
     <section className="wrap next-sec" aria-labelledby="next-h">
-      <h2 id="next-h" className="h-big" data-rv>Next project</h2>
+      <h2 id="next-h" className="h-sec" data-rv>Next project</h2>
       <Link className="next" to={`/work/${next.slug}`} data-rv>
         <span className="next-shot shot">
           <img src={next.cover} alt={`${next.title} screens`} loading="lazy" />

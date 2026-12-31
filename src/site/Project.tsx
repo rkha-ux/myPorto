@@ -79,14 +79,14 @@ export function SiteCase() {
         </nav>
 
         <section id="problem" className="wrap cs-sec cs-split" aria-labelledby="pr-h">
-          <h2 id="pr-h" className="h-big" data-rv>The problem</h2>
+          <h2 id="pr-h" className="h-sec" data-rv>The problem</h2>
           <div className="cs-body">
             {c.problem.map((t) => <p key={t} data-rv>{t}</p>)}
           </div>
         </section>
 
         <section id="decisions" className="wrap cs-sec" aria-labelledby="de-h">
-          <h2 id="de-h" className="h-big" data-rv>{c.decisionsTitle}</h2>
+          <h2 id="de-h" className="h-sec" data-rv>{c.decisionsTitle}</h2>
           {c.decisions.map((d, i) => (
             <article key={d.title} className="dec">
               <div className="dec-text">
@@ -104,7 +104,7 @@ export function SiteCase() {
         </section>
 
         <section id="process" className="wrap cs-sec" aria-labelledby="ps-h">
-          <h2 id="ps-h" className="h-big" data-rv>Process</h2>
+          <h2 id="ps-h" className="h-sec" data-rv>Process</h2>
           <div className="process">
             {c.process.map((s) => (
               <figure key={s.label} data-rv>
@@ -116,7 +116,7 @@ export function SiteCase() {
         </section>
 
         <section id="outcome" className="wrap cs-sec cs-split" aria-labelledby="oc-h">
-          <h2 id="oc-h" className="h-big" data-rv>Outcome</h2>
+          <h2 id="oc-h" className="h-sec" data-rv>Outcome</h2>
           <div className="cs-body">
             <p className="lede" data-rv>{c.outcome}</p>
             <div className="metrics">
