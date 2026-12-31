@@ -1,7 +1,5 @@
 /* Redesigned site: home, project and case study pages. Everything is scoped under .ns. */
-/* Rockan by Funtype, for the poster words. The free file is for personal use only: the folder is kept out of git,
-   so buy the licence at funtypefonts.com and move the file to public/fonts before this goes live. */
-@font-face { font-family: Rockan; src: url(/fonts.local/rockan.otf) format('opentype'); font-weight: 400 900; font-display: block; }
+/* Poster words are set in League Gothic at its narrowest width (75%). Free under the SIL Open Font License, loaded in index.html. */
 
 .ns {
   --red: #e3261b;
@@ -104,7 +102,7 @@
 .ns .hero-type { text-align: center; position: relative; z-index: 4; pointer-events: none; }
 .ns .hero-hi { font-family: 'Mochiy Pop One', sans-serif; font-size: 16px; line-height: 24px; letter-spacing: 0.2em; }
 .ns .hero-h { display: flex; flex-direction: column; align-items: center; line-height: 0.86; }
-.ns .hero-product { font-family: Rockan, Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(120px, min(54vw, 30vh), 400px); line-height: 0.74; letter-spacing: 0.03em; margin-right: -0.03em; padding-top: 0.08em; white-space: nowrap; }
+.ns .hero-product { font-family: 'League Gothic', Impact, sans-serif; font-stretch: 75%; font-weight: 400; font-size: clamp(110px, min(50vw, 28vh), 370px); line-height: 0.8; padding-bottom: 0.08em; white-space: nowrap; }
 .ns .hero-designer { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(50px, min(27vw, 18.5vh), 196px); line-height: 0.9; letter-spacing: -0.03em; color: #0e0e0e; margin-top: -0.1em; position: relative; z-index: 4; }
 /* White copy of the word, shown only where a card is behind it (Orbit.tsx cuts it to shape). */
 /* Lacquer shine on "Designer": still bands of light in the letters, plus a glint that crosses every few seconds.
@@ -179,10 +177,10 @@
 /* ---------- Shared ---------- */
 .ns .h-sec { font-family: 'Host Grotesk', system-ui, sans-serif; font-size: var(--h2); line-height: var(--h2-l); font-weight: 600; letter-spacing: -0.03em; }
 /* Poster headings: Selected Work and Education. Sized from the width of their column. */
-.ns .big-h { position: relative; z-index: 0; margin: 0; padding-top: 0.06em; font-family: Rockan, Anton, Impact, sans-serif; font-weight: 400; font-size: 65cqw; line-height: 0.74; text-transform: uppercase; text-align: center; white-space: nowrap; color: var(--ink); }
-@media (min-width: 760px) { .ns .big-h { font-size: 39.5cqw; } }
-.ns .h-big { font-family: Rockan, Anton, Impact, sans-serif; font-size: 160px; line-height: 0.74; padding-top: 0.06em; font-weight: 400; text-transform: uppercase; }
-@media (min-width: 1200px) { .ns .h-big { font-size: 240px; } }
+.ns .big-h { position: relative; z-index: 0; margin: 0; font-family: 'League Gothic', Impact, sans-serif; font-stretch: 75%; font-weight: 400; font-size: 53.6cqw; line-height: 0.8; text-transform: uppercase; text-align: center; white-space: nowrap; color: var(--ink); }
+@media (min-width: 760px) { .ns .big-h { font-size: 33.7cqw; } }
+.ns .h-big { font-family: 'League Gothic', Impact, sans-serif; font-stretch: 75%; font-size: min(148px, 41vw); line-height: 0.8; font-weight: 400; text-transform: uppercase; }
+@media (min-width: 1200px) { .ns .h-big { font-size: 222px; } }
 .ns .eyebrow { display: block; font-size: var(--small); line-height: var(--small-l); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .ns .lede { font-size: var(--lead); line-height: var(--lead-l); }
 .ns .shot { position: relative; display: block; overflow: hidden; border-radius: var(--r); background: #ececec; box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.06), 0 1px 2px rgba(20, 20, 20, 0.05), 0 6px 14px -4px rgba(20, 20, 20, 0.12); }
@@ -194,7 +192,7 @@
 .ns .work { position: relative; padding: 48px 0 var(--sec); }
 /* The title stands on the wall behind the top row of albums, so the sleeves cover the foot of the letters. */
 .ns .work .wrap { container-type: inline-size; }
-.ns .work-h { margin-bottom: -0.34em; }
+.ns .work-h { margin-bottom: -0.27em; }
 .ns .work-h span { display: block; }
 @media (min-width: 760px) { .ns .work-h span { display: inline; } }
 .ns .work { --cols: 2; --lip: 24px; --sink: 6px; --rise: 48px; } /* --rise: how far a disc slides out; the gap to the shelf above is always 24px more */
@@ -260,8 +258,8 @@
 .ns .edu { padding-bottom: var(--sec); }
 /* The passport and stamps lie over the foot of the letters, as the albums do above. */
 .ns .edu { container-type: inline-size; }
-.ns .edu .big-h { margin-bottom: -0.2em; }
-@media (max-width: 759px) { .ns .edu .big-h { font-size: 61cqw; } }
+.ns .edu .big-h { margin-bottom: -0.13em; }
+@media (max-width: 759px) { .ns .edu .big-h { font-size: 49cqw; } }
 .ns .edu-grid { position: relative; z-index: 1; }
 /* The passport opens on click and the stamps fly onto its pages. Lengths are in stage units: 1296 across on desktop, 430 on phones. */
 .ns .ppx {position:relative;width:100%;container-type:inline-size}
@@ -487,7 +485,7 @@
   .ns .hero-type { position: absolute; inset: 0; z-index: auto; } /* lets the cards pass in front of PRODUCT and behind Designer */
   .ns .hero-hi { position: absolute; left: 0; right: 0; top: 104px; font-size: 20px; line-height: 32px; }
   .ns .hero-h { display: block; }
-  .ns .hero-product { position: absolute; left: 0; right: 0; top: 172px; z-index: 0; margin: 0; padding: 0 0 0 0.03em; font-size: 408px; line-height: .74; text-align: center; }
+  .ns .hero-product { position: absolute; left: 0; right: 0; top: 135px; z-index: 0; margin: 0; padding: 0; font-size: 378px; line-height: .8; text-align: center; }
   .ns .hero-designer { position: absolute; left: 0; right: 0; top: 396px; margin: 0; font-size: 200px; line-height: .9; text-align: center; z-index: 4; }
   .ns .stage { position: absolute; left: 0; right: 0; top: 496px; height: 272px; margin: 0; }
   .ns .hero-foot { position: absolute; z-index: 5; left: 360px; top: 792px; width: 720px; max-width: none; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 32px; }
