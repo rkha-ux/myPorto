@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { about, CV, EMAIL, INSTAGRAM, LINKEDIN, posters, projects, trips } from './data';
+import { about, albumCover, albums, CV, EMAIL, INSTAGRAM, LINKEDIN, trips } from './data';
 import { CopyIcon, CopyPill, Footer, Page, glideTo } from './ui';
 import { Orbit } from './Orbit';
 import passport from './passport.json';
-import { WAVES } from './waves';
 
 /** Photo stickers that appear beside the open passport, from the trip photos. */
 const STICKERS = [
@@ -80,62 +79,27 @@ function Hero() {
   );
 }
 
-function Rail({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const go = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.8, behavior: 'smooth' });
-  return (
-    <div className="rail-block">
-      <div className="sec" data-rv>
-        <h3>{title}</h3>
-        <span className="arrs">
-          <button type="button" className="arr" onClick={() => go(-1)} aria-label={`Previous ${title.toLowerCase()} projects`}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-          </button>
-          <button type="button" className="arr" onClick={() => go(1)} aria-label={`Next ${title.toLowerCase()} projects`}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
-          </button>
-        </span>
-      </div>
-      <div ref={ref} id={id} className="rail" data-rv>
-        {children}
-      </div>
-    </div>
-  );
-}
-
+/** Records in their sleeves on a walnut shelf. Each one opens its project; the record lifts out on hover. */
 function Work() {
-  const web = projects.filter((p) => !p.kind.startsWith('Mobile'));
-  const mobile = projects.filter((p) => p.kind.startsWith('Mobile'));
-  const card = (p: (typeof projects)[number]) => (
-    <Link key={p.slug} className="tile" to={`/work/${p.slug}`}>
-      <span className="shot">
-        <img src={p.cover} alt={`${p.title} screens`} loading="lazy" />
-        <span className="shade" aria-hidden="true" />
-        <span className="cap">
-          <span className="cap-t"><b>{p.title}</b><small>{p.kind}</small></span>
-          <span className="yr">{p.year}</span>
-        </span>
-      </span>
-    </Link>
-  );
+  const wide = albums.length % 3 ? 2 : 3; // albums per shelf on wide screens; phones always get two
+  const rows = (n: number) => Math.ceil(albums.length / n);
   return (
     <section id="work" className="work" aria-labelledby="w-h">
-      <div className="waves-wrap fade-b" dangerouslySetInnerHTML={{ __html: WAVES }} />
       <div className="wrap">
-        <h2 id="w-h" className="h-sec" data-rv>My Work</h2>
-        <Rail id="web" title="Web">{web.map(card)}</Rail>
-        <Rail id="mobile" title="Mobile">{mobile.map(card)}</Rail>
-        <Rail id="graphic" title="Graphic design">
-          {posters.map((p) => (
-            <div key={p.src} className="tile poster">
-              <span className="shot">
-                <img src={p.src} alt={p.alt} loading="lazy" />
-                <span className="shade" aria-hidden="true" />
-                <span className="cap"><b>{p.title}</b><span className="yr">{p.year}</span></span>
-              </span>
-            </div>
+        <h2 id="w-h" className="big-h work-h" data-rv><span>Selected</span> <span>Work</span></h2>
+        <ul className={`shelf${wide === 2 ? ' two' : ''}`}>
+          {albums.map((p, i) => (
+            <li key={p.slug} data-rv style={{ '--r2': Math.floor(i / 2) + 1, '--c2': (i % 2) + 1, '--rw': Math.floor(i / wide) + 1, '--cw': (i % wide) + 1 } as React.CSSProperties}>
+              <Link className="album" to={`/work/${p.slug}`}>
+                <span className="sleeve-box">
+                  <span className="vinyl" aria-hidden="true"><i style={{ backgroundImage: `url(${albumCover(p.slug)})` }} /></span>
+                  <span className="sleeve"><img src={albumCover(p.slug)} alt={`${p.title} album cover`} width="1000" height="1000" loading="lazy" /></span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </Rail>
+          {Array.from({ length: rows(2) }, (_, i) => <li key={`ledge-${i}`} className={`ledge${i >= rows(wide) ? ' phone' : ''}`} style={{ '--row': i + 1 } as React.CSSProperties} aria-hidden="true" />)}
+        </ul>
       </div>
     </section>
   );
@@ -151,7 +115,6 @@ const InstagramIcon = () => (
 function About() {
   return (
     <div className="abt">
-      <div className="waves-wrap flip fade-tb" dangerouslySetInnerHTML={{ __html: WAVES }} />
       <section id="about" className="wrap about" aria-labelledby="a-h">
         <div className="portrait" data-rv>
           <img src={about.portrait} alt="Rakha Anargya Wibowo" />
@@ -181,16 +144,8 @@ function About() {
       </section>
 
       <section className="wrap edu" aria-labelledby="e-h">
-        <h3 id="e-h" className="h-sec" data-rv>Education</h3>
+        <h3 id="e-h" className="big-h" data-rv>Education</h3>
         <div className="edu-grid">
-          <span className="star s1" aria-hidden="true" />
-          <span className="star dk s2" aria-hidden="true" />
-          <span className="star s3" aria-hidden="true" />
-          <span className="star dk s4" aria-hidden="true" />
-          <span className="star s5" aria-hidden="true" />
-          <span className="star s6" aria-hidden="true" />
-          <span className="star s7" aria-hidden="true" />
-          <span className="star dk s8" aria-hidden="true" />
           <div data-rv><Passport /></div>
         </div>
       </section>

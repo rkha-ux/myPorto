@@ -36,6 +36,11 @@ export const projects = content.projects as Project[];
 export const posters = content.posters as (Img & { title: string; year: string })[];
 export const project = (slug: string) => projects.find((p) => p.slug === slug);
 
+/** Projects on the home page shelf, in order. Each needs a square cover in public/site/albums/<slug>.webp. */
+const SHELF = ['sendkicks', 'wepay', 'interlect', 'chottobot'];
+export const albums = SHELF.map((slug) => project(slug)!);
+export const albumCover = (slug: string) => `/site/albums/${slug}.webp`;
+
 export const EMAIL = 'rakhaanargyawibowo@student.telkomuniversity.ac.id';
 export const LINKEDIN = 'https://www.linkedin.com/in/rakha-anargya-wibowo-a38b05326';
 export const INSTAGRAM = 'https://www.instagram.com/rhk4._/';
